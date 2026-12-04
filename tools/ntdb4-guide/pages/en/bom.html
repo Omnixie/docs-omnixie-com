@@ -1,0 +1,42 @@
+<div class="doc">
+<div class="card"><div class="card-header"><h3 class="card-title">Required parts</h3></div>
+<div class="table-responsive"><table class="table table-vcenter card-table">
+  <thead><tr><th>Part</th><th class="text-center">Qty</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td class="fw-medium">NTDB4 nixie tube driver board kit</td><td class="text-center">1</td><td>Includes the driver board, a panel-mount power switch, a panel-mount power socket, 3 panel-mount buttons, 4 tube cables (11 conductors) and 1 colon cable (3 conductors). This firmware does not use the buttons yet - everything is set up in the browser.</td></tr>
+    <tr><td class="fw-medium">NCH6300HV HV module</td><td class="text-center">1</td><td>3.7–15V in, adjustable 100–230V out. Here it runs from 12V and is set to the voltage your tubes need (170V is typical). The HV output is enabled only while SHDN is high, which the ESP32 controls.</td></tr>
+    <tr><td class="fw-medium">ESP32-S3 N16R8 board</td><td class="text-center">1</td><td>ESP32-S3-DevKitC-1 or compatible. <b>It must be N16R8</b> (16MB flash + 8MB PSRAM) - the firmware is built for it. Boards with two USB-C ports are fine.</td></tr>
+    <tr><td class="fw-medium">Nixie tubes</td><td class="text-center">4</td><td>Any tube with 10 digit cathodes (0–9), e.g. IN-14, IN-12, IN-16, Z566M. See the tube's datasheet for its pinout.</td></tr>
+    <tr><td class="fw-medium">Anode current-limiting resistors</td><td class="text-center">4</td><td>Through-hole resistors soldered at R1–R4 on the driver board (not fitted, so you can choose the value for your tubes). Use your tube's datasheet: R ≈ (HV − maintaining voltage) ÷ operating current, e.g. 170V, 140V maintaining, 1.5mA → about 20kΩ. 1/4W or more.</td></tr>
+    <tr><td class="fw-medium">Colon current-limiting resistors</td><td class="text-center">2</td><td>Through-hole resistors soldered at R5 and R6 (not fitted). <b>Without them the colon will not light.</b> The schematic value is 100kΩ; you can also follow your neon lamp's datasheet.</td></tr>
+    <tr><td class="fw-medium">Neon lamps for the colon</td><td class="text-center">2</td><td>For example INS-1 or NE-2, one for the upper dot and one for the lower dot.</td></tr>
+    <tr><td class="fw-medium">12V power adapter</td><td class="text-center">1</td><td>12V DC, 1A or more, 5.5×2.1mm plug, centre positive.</td></tr>
+    <tr><td class="fw-medium">Dupont jumper wires (female–female)</td><td class="text-center">8</td><td>Between the 8-pin header at the right end of the driver board and the ESP32 board. 10–20cm is enough; shorter is more reliable.</td></tr>
+    <tr><td class="fw-medium">Hook-up wire</td><td class="text-center">5</td><td>Between the terminals of the driver board and the NCH6300HV (12V, SHDN, GND, HV, GND); AWG 20–22 recommended.</td></tr>
+    <tr><td class="fw-medium">USB-C data cable</td><td class="text-center">1</td><td>For flashing; must be a data cable, not charge-only.</td></tr>
+  </tbody>
+</table></div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">Optional parts</h3></div>
+<div class="table-responsive"><table class="table table-vcenter card-table">
+  <thead><tr><th>Part</th><th>Purpose</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td class="fw-medium">RTC module</td><td>Keeps time through power cuts</td><td>RX8900CE, DS3231SN, PCF8563 or DS1307. Without an RTC the clock still works: it syncs the time online, but after a power cut it shows the correct time only once it is back on the network.</td></tr>
+    <tr><td class="fw-medium">Light sensor (photoresistor)</td><td>Auto brightness</td><td>Without it only manual brightness is available; the firmware detects at boot whether one is connected.</td></tr>
+    <tr><td class="fw-medium">IR receiver</td><td>IR remote control</td><td>A 3.3V IR receiver module (e.g. VS1838B).</td></tr>
+    <tr><td class="fw-medium">YX6100 voice module + speaker</td><td>Spoken time, alarm sounds</td><td>5V supply, serial connection to the ESP32.</td></tr>
+    <tr><td class="fw-medium">RGB LED strip</td><td>Backlight</td><td>5V WS2812 / SK6812 strip, 4–32 LEDs.</td></tr>
+    <tr><td class="fw-medium">Status LEDs (red, green)</td><td>Shows network status etc.</td><td>Each with a ~1kΩ series resistor.</td></tr>
+    <tr><td class="fw-medium">74AHCT125 level shifter</td><td>Better reliability</td><td>The ESP32 outputs 3.3V while the 74HC595s on the NTDB4 run at 5V. This usually works; if you see garbled digits or occasional glitches, put a 5V-powered 74AHCT125 on the DATA, OE, STCP and SHCP lines. See the FAQ.</td></tr>
+  </tbody>
+</table></div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">Tools</h3></div><div class="card-body">
+  <ul class="mb-0">
+    <li>Soldering iron and solder: for the resistors and for soldering the cables to the tube and neon lamp pins.</li>
+    <li>Multimeter: to set the high voltage and check for shorts.</li>
+    <li>Small flat screwdriver: to press the push-in terminals while inserting wires.</li>
+    <li>A Windows PC: to flash the firmware with Espressif's Flash Download Tool.</li>
+  </ul>
+</div></div>
+</div>

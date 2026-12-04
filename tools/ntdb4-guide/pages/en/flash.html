@@ -1,0 +1,71 @@
+<div class="doc">
+<div class="row row-cards">
+<div class="col-lg-8">
+
+<div class="card"><div class="card-header"><h3 class="card-title">1. Preparation</h3></div><div class="card-body">
+  <ul class="mb-0">
+    <li><b>Flashing tool</b>: Espressif's <a href="https://www.espressif.com/en/support/download/other-tools" target="_blank" rel="noopener">Flash Download Tool</a> (Windows). Unzip and run it.</li>
+    <li><b>Firmware</b>: Omnixie_X_DIYkit, 4 files: <span class="doc-mono">bootloader.bin</span>, <span class="doc-mono">partitions.bin</span>, <span class="doc-mono">boot_app0.bin</span>, <span class="doc-mono">firmware.bin</span>.</li>
+    <li><b>Driver</b>: the board's USB port marked <b>UART</b> (or COM) needs the CH343 serial driver (Windows 10/11 usually installs it automatically). The port marked USB uses the ESP32-S3's built-in USB and needs no driver. Either port can be used for flashing.</li>
+  </ul>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">2. Choose the chip</h3></div><div class="card-body">
+  <p>Start Flash Download Tool and choose in the first window:</p>
+  <table class="table table-sm doc-kv mb-0 w-auto"><tbody>
+    <tr><td>ChipType</td><td class="doc-mono fw-bold">ESP32-S3</td></tr>
+    <tr><td>WorkMode</td><td class="doc-mono fw-bold">Develop</td></tr>
+    <tr><td>LoadMode</td><td class="doc-mono fw-bold">USB</td></tr>
+  </tbody></table>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">3. Files and addresses</h3></div><div class="card-body">
+  <p>Add the 4 files in the main window with these addresses and <b>tick all 4 rows</b>:</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered w-auto">
+    <thead><tr><th>File</th><th>Address</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-mono">bootloader.bin</td><td class="doc-mono fw-bold">0x0</td></tr>
+      <tr><td class="doc-mono">partitions.bin</td><td class="doc-mono fw-bold">0x8000</td></tr>
+      <tr><td class="doc-mono">boot_app0.bin</td><td class="doc-mono fw-bold">0xe000</td></tr>
+      <tr><td class="doc-mono">firmware.bin</td><td class="doc-mono fw-bold">0x10000</td></tr>
+    </tbody>
+  </table></div>
+  <div class="alert alert-warning mb-0">The ESP32-S3 bootloader goes at <b>0x0</b>. If you use 0x1000 from an ESP32 tutorial, the board will not boot.</div>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">4. Other settings</h3></div><div class="card-body">
+  <table class="table table-sm doc-kv mb-3 w-auto"><tbody>
+    <tr><td>SPI SPEED</td><td class="doc-mono fw-bold">80MHz</td></tr>
+    <tr><td>SPI MODE</td><td><span class="doc-mono fw-bold">DIO</span><span class="text-secondary ms-2">the firmware switches to a faster mode itself after booting</span></td></tr>
+    <tr><td>FLASH SIZE</td><td class="doc-mono fw-bold">16MB<span class="text-secondary ms-2 font-sans-serif fw-normal">(if shown)</span></td></tr>
+    <tr><td>DoNotChgBin</td><td>Ticked</td></tr>
+    <tr><td>COM</td><td>The board's serial port</td></tr>
+    <tr><td>BAUD</td><td><span class="doc-mono fw-bold">921600</span><span class="text-secondary ms-2">drop to 460800 or 115200 if flashing fails</span></td></tr>
+  </tbody></table>
+  <ol class="mb-0">
+    <li><b>First time</b>: click <b>ERASE</b> to erase the whole flash, then <b>START</b>. This clears any old program and settings, so the board starts with the DIY kit defaults.</li>
+    <li>When it finishes, press <b>RST</b> on the board and the firmware starts.</li>
+  </ol>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">If the tool can't connect</h3></div><div class="card-body">
+  <p class="mb-2">Hold <b>BOOT</b>, press <b>RST</b> once, then release BOOT - the board is now in download mode. Click START, and press RST again when done.</p>
+  <p class="mb-0 text-secondary">Still no luck? Try another USB cable that carries data, check the COM port in Device Manager, and lower BAUD to 115200.</p>
+</div></div>
+
+</div>
+<div class="col-lg-4">
+  <div class="card"><div class="card-header"><h3 class="card-title">Later updates</h3></div><div class="card-body">
+    <p>Once the clock is on Wi-Fi, update it online from “<b>Advanced → Firmware Update</b>” on its web page - no USB needed.</p>
+    <p class="mb-0 text-secondary">If you must update over USB, flash only <span class="doc-mono">firmware.bin</span> (address 0x10000) and <b>do not erase</b>; your settings are kept.</p>
+  </div></div>
+  <div class="card"><div class="card-header"><h3 class="card-title">Boot log (optional)</h3></div><div class="card-body">
+    <p class="mb-2">Connect to the port marked <b>UART</b> and open it at <b class="doc-mono">115200</b> in a serial terminal to see the boot messages, e.g. which RTC was found, the light-sensor detection result and the Wi-Fi connection.</p>
+    <p class="mb-0 text-secondary">Sending us this log makes troubleshooting much faster.</p>
+  </div></div>
+  <div class="card"><div class="card-header"><h3 class="card-title">After flashing</h3></div><div class="card-body">
+    <p class="mb-0">The board opens a Wi-Fi hotspot whose name starts with <b class="doc-mono">Omnixie_X_</b>. Continue with <a href="setup.html">Web setup</a>.</p>
+  </div></div>
+</div>
+</div>
+</div>

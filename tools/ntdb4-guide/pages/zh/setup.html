@@ -1,0 +1,89 @@
+<div class="doc">
+<div class="row row-cards">
+<div class="col-lg-8">
+
+<div class="card"><div class="card-header"><h3 class="card-title">1. 第一次开机：连接 Wi-Fi</h3></div><div class="card-body">
+  <ol class="mb-0">
+    <li>接好 12V 电源，打开 NTDB4 上的电源开关。开发板会开一个 Wi-Fi 热点，名字是 <b class="doc-mono">Omnixie_X_</b> 加 6 位序列号，没有密码。</li>
+    <li>用手机连接这个热点，手机会自动弹出时钟的设置页面；没有弹出的话，在浏览器里打开 <b class="doc-mono">http://192.168.4.1</b>。</li>
+    <li>按页面提示选择家里的 Wi-Fi（只支持 2.4GHz）并输入密码。时钟连上网络后会自动校时，手机也回到家里的 Wi-Fi。</li>
+    <li>接着按“设置向导”填写设备名称、选择时区和夏令时、选择显示效果。完成后会显示时钟的访问地址，例如 <b class="doc-mono">http://omnixie.local</b>，以后用这个地址或路由器分配的 IP 打开时钟网页。</li>
+  </ol>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">2. 设备授权</h3></div><div class="card-body">
+  <p>在“系统信息”页面可以看到授权状态。未授权的设备可以使用系统信息、网络设置、辉光管设置、显示效果和固件升级，闹钟和报时可以试用；<b>网络校时、显示格式、LED 灯效、定时开关机和物联网需要授权后才能使用</b>。</p>
+  <p class="mb-0">拿到 128 位授权码后，在“设备授权”页面粘贴进去即可，带空格、换行或横杠都可以。</p>
+</div></div>
+
+<div class="card" id="diyhw"><div class="card-header"><h3 class="card-title">3. DIY 硬件设置</h3></div><div class="card-body">
+  <p>打开“<b>高级设置 → DIY 硬件设置</b>”。页面顶部的系统连接图会跟着下面的设置实时变化。NTDB4 需要这样设置（标 <span class="badge bg-orange-lt">要改</span> 的和固件默认值不同）：</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered">
+    <thead><tr><th>卡片</th><th>项目</th><th>设置为</th><th></th></tr></thead>
+    <tbody>
+      <tr><td rowspan="5">74HC595 和辉光管</td><td>DATA（DS）</td><td class="doc-mono">GPIO10</td><td></td></tr>
+      <tr><td>LATCH（STCP）</td><td class="doc-mono">GPIO11</td><td></td></tr>
+      <tr><td>CLOCK（SHCP）</td><td class="doc-mono">GPIO12</td><td></td></tr>
+      <tr><td>OE（调亮度）</td><td class="doc-mono">GPIO9</td><td></td></tr>
+      <tr><td>595 链的方向</td><td>第 1 片接最左边的管</td><td></td></tr>
+      <tr><td rowspan="3">冒号</td><td>冒号的连接方式</td><td><b>GPIO 控制</b></td><td><span class="badge bg-orange-lt">要改</span></td></tr>
+      <tr><td>冒号 IO</td><td class="doc-mono">GPIO14</td><td></td></tr>
+      <tr><td>点亮电平</td><td>高电平点亮</td><td></td></tr>
+      <tr><td rowspan="2">高压开关</td><td>高压开关</td><td class="doc-mono">GPIO1</td><td></td></tr>
+      <tr><td>启动高压输出的电平</td><td>高电平启动</td><td></td></tr>
+      <tr><td>RTC 时钟模块</td><td>RTC 芯片型号</td><td>按实际选择；没接选“无”</td><td><span class="badge bg-orange-lt">按需</span></td></tr>
+      <tr><td>亮度传感器</td><td>亮度传感器连接</td><td>自动检测；确定没接可选“没有连接”</td><td></td></tr>
+      <tr><td>其他外设、RGB 背景灯、语音模块</td><td>各引脚</td><td>按实际连接；没接的选“不接”</td><td><span class="badge bg-orange-lt">按需</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="mb-0">
+    <li><b>冒号一定要改成“GPIO 控制”</b>：NTDB4 的冒号由排针上单独的 COLON 脚控制，不在 595 链上；固件默认的“接在 595 链上”是给另一种接法用的。</li>
+    <li>改完后点页面底部的“<b>保存并重启</b>”，按钮变红后<b>再点一次</b>确认，时钟会重启并使用新的设置。</li>
+    <li>如果时和分左右颠倒，把“595 链的方向”改成“第 1 片接最右边的管”再保存。</li>
+  </ul>
+</div></div>
+
+<div class="card" id="tube"><div class="card-header"><h3 class="card-title">4. 辉光管设置</h3></div><div class="card-body">
+  <p>打开“<b>高级设置 → 辉光管设置</b>”：</p>
+  <ol>
+    <li><b>管数选 4 管</b>。DIY 套件固件默认是 6 管，一定要改。</li>
+    <li><b>型号选“自定义”</b>，然后做<b>引脚映射</b>：页面会依次点亮 Pin0~Pin9，辉光管上会闪烁一个数字，你选看到的是哪个数字即可，一共 10 步。全部选完且没有重复才会保存。</li>
+    <li>按 <a href="wiring.html#tubes">硬件连接 → 辉光管</a> 里的丝印焊接时，结果应该是：</li>
+  </ol>
+  <div class="table-responsive"><table class="table table-sm table-bordered text-center doc-mono w-auto">
+    <thead><tr><th class="text-start">Pin</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr></thead>
+    <tbody><tr><th class="text-start">数字</th><td>7</td><td>6</td><td>1</td><td>8</td><td>3</td><td>2</td><td>5</td><td>4</td><td>0</td><td>9</td></tr></tbody>
+  </table></div>
+  <p class="mb-0 text-secondary">4 支管的焊法一样时，设置一次就全部正确。如果某一支管的数字和其他管不一样，说明那支管的线焊得不一样，需要重新焊成一致。</p>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">5. 显示和其他功能</h3></div><div class="card-body">
+  <ul class="mb-0">
+    <li><b>显示设置</b>：亮度、数字切换特效（正常切换 / 淡入淡出 / 交叉呼吸 / 翻牌）、冒号特效（呼吸 / 闪烁 / 常亮 / 常灭）、12 / 24 小时制、日期显示。页面顶部有实时效果示例。没有亮度传感器时只能用手动亮度。</li>
+    <li><b>时间同步</b>：NTP 服务器和时区。没有 RTC 模块时，时钟每次开机联网后自动校时。</li>
+    <li><b>辉光管设置 → 防阴极中毒</b>：建议保持开启，定时让每个数字轮流点亮，延长辉光管寿命。</li>
+    <li><b>闹钟、报时、定时开关机</b>：按需要设置。语音报时需要接语音模块。</li>
+  </ul>
+</div></div>
+
+</div>
+<div class="col-lg-4">
+  <div class="card"><div class="card-header"><h3 class="card-title">检查设置是否生效</h3></div><div class="card-body">
+    <p>“系统信息”页面下方的“<b>DIY 硬件配置</b>”卡片会列出当前的主板、管数、管脚映射、595 引脚、冒号接法、RTC、亮度传感器和其他 IO。</p>
+    <p class="mb-0">页面顶部的“DIY 硬件”信息框会显示“4 支辉光管”和有没有亮度传感器。</p>
+  </div></div>
+  <div class="card"><div class="card-header"><h3 class="card-title">默认值速查</h3></div>
+  <table class="table table-sm card-table doc-kv"><tbody>
+    <tr><td>热点名称</td><td class="doc-mono">Omnixie_X_xxxxxx</td></tr>
+    <tr><td>热点地址</td><td class="doc-mono">192.168.4.1</td></tr>
+    <tr><td>管数</td><td>6 管 → <b>改成 4 管</b></td></tr>
+    <tr><td>冒号</td><td>595 链 → <b>改成 GPIO 控制</b></td></tr>
+    <tr><td>亮度</td><td>手动亮度</td></tr>
+  </tbody></table></div>
+  <div class="card"><div class="card-header"><h3 class="card-title">恢复出厂</h3></div><div class="card-body">
+    <p class="mb-2 text-secondary">“高级设置 → 恢复出厂”会把显示、闹钟、报时、防阴极中毒和定时开关机恢复为默认值，下次打开网页会重新进入设置向导。</p>
+    <p class="mb-0 text-secondary">Wi-Fi、授权、DIY 硬件设置、管数和引脚映射都会保留。要彻底清空，用 Flash Download Tool 全片擦除后重新烧录。</p>
+  </div></div>
+</div>
+</div>
+</div>

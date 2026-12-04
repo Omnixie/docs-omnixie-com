@@ -1,0 +1,48 @@
+<div class="doc">
+<div class="row row-cards">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body">
+      <p class="doc-lead mb-3">This guide shows how to build a complete 4-tube nixie clock (hours : minutes) with a flashing colon, using the Omnixie <b>NTDB4 nixie tube driver board</b>, the <b>NCH6300HV HV module</b> and an <b>ESP32-S3 N16R8 board</b> running the <b>Omnixie_X_DIYkit</b> firmware.</p>
+      <p class="mb-0">Once the firmware is installed, everything is set up in a phone or computer browser: Wi-Fi, network time sync, brightness, digit and colon effects, alarms, hourly chime, scheduled on/off, cathode-poisoning prevention and the GPIO settings of the DIY hardware. Optionally add an RTC module, a light sensor, an IR receiver, a voice module and an RGB LED strip.</p>
+    </div></div>
+    <div class="card"><div class="card-header"><h3 class="card-title">Overall wiring</h3></div><div class="card-body">
+      <a href="wiring.html" class="doc-fig doc-fig-fit d-block"><img src="assets/img/system_en.svg" alt="NTDB4 system wiring diagram"></a>
+      <div class="doc-fig-cap">The 12V adapter powers the NTDB4. The NTDB4 passes 12V to the NCH6300HV and supplies 5V to the ESP32; the ~170V from the NCH6300HV comes back to the NTDB4 and lights the tubes through the anode resistors. Click the diagram for the detailed wiring.</div>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header"><h3 class="card-title">Steps</h3></div><div class="list-group list-group-flush">
+      <a href="bom.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">1</span><div><div class="fw-medium">Get the parts</div><div class="text-secondary small">Driver board, HV module, ESP32 board, tubes, resistors…</div></div></a>
+      <a href="wiring.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">2</span><div><div class="fw-medium">Solder and wire</div><div class="text-secondary small">Resistors, tube cables, HV module, ESP32 board</div></div></a>
+      <a href="flash.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">3</span><div><div class="fw-medium">Flash the firmware</div><div class="text-secondary small">Write Omnixie_X_DIYkit to the board over USB</div></div></a>
+      <a href="setup.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">4</span><div><div class="fw-medium">Web setup</div><div class="text-secondary small">Wi-Fi, DIY hardware settings, tube count and pin mapping</div></div></a>
+      <a href="faq.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">5</span><div><div class="fw-medium">FAQ</div><div class="text-secondary small">No light, wrong digits, colon not blinking…</div></div></a>
+    </div></div>
+    <div class="alert alert-danger mt-3 mb-0" role="alert">
+      <h4 class="alert-title">High voltage</h4>
+      <div class="text-secondary">The NCH6300HV outputs about 170V DC. While powered, do not touch the HV module, the back of the driver board, the current-limiting resistors or the tube pins. Always switch off and wait one minute for the capacitors to discharge before wiring or soldering.</div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card"><div class="card-header"><h3 class="card-title">What the NTDB4 does</h3></div><div class="card-body">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3"><div class="fw-medium mb-1">Drives 4 tubes</div><div class="text-secondary">Five cascaded 74HC595s (40 bits) and forty A42 HV transistors: 10 bits per tube, one for each digit 0–9.</div></div>
+        <div class="col-md-6 col-lg-3"><div class="fw-medium mb-1">Separate colon control</div><div class="text-secondary">The colon is driven by its own COLON pin through an A42, which matches the firmware's “colon on one GPIO” mode.</div></div>
+        <div class="col-md-6 col-lg-3"><div class="fw-medium mb-1">Power on board</div><div class="text-secondary">12V in, an on-board 5V regulator for the ESP32, and terminals that match the NCH6300HV's input and HV output colour for colour.</div></div>
+        <div class="col-md-6 col-lg-3"><div class="fw-medium mb-1">Only 8 wires</div><div class="text-secondary">Six signals to the ESP32 - DATA, OE, STCP, SHCP, COLON and ON/OFF - plus 5V and GND.</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="col-12">
+    <div class="card"><div class="card-header"><h3 class="card-title">References</h3></div><div class="card-body">
+      <ul class="mb-0">
+        <li>NTDB4 product page and schematic: <a href="https://docs.omnixie.com/ntdb4.html" target="_blank" rel="noopener">docs.omnixie.com/ntdb4.html</a></li>
+        <li>NCH6300HV HV module: <a href="https://omnixie.com/products/nch6300hv-nixie-hv-power-module" target="_blank" rel="noopener">omnixie.com</a></li>
+        <li>After the firmware is installed, the clock's “Advanced → DIY Hardware” page draws a live system diagram from your settings at the top - handy for checking your wiring.</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+</div>

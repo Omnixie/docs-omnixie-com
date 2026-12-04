@@ -1,0 +1,42 @@
+<div class="doc">
+<div class="card"><div class="card-header"><h3 class="card-title">必需的物料</h3></div>
+<div class="table-responsive"><table class="table table-vcenter card-table">
+  <thead><tr><th>物料</th><th class="text-center">数量</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td class="fw-medium">NTDB4 辉光管驱动板套件</td><td class="text-center">1</td><td>包含驱动板、面板电源开关、面板电源插座、3 个面板按键、4 条管子排线（11 芯）和 1 条冒号排线（3 芯）。本固件暂时不用面板按键，所有设置都在网页上完成。</td></tr>
+    <tr><td class="fw-medium">NCH6300HV 高压模块</td><td class="text-center">1</td><td>输入 3.7~15V，输出 100~230V 可调。这里用 12V 输入，输出调到辉光管需要的电压（常用 170V）。SHDN 接高电平才打开高压，由开发板控制。</td></tr>
+    <tr><td class="fw-medium">ESP32-S3 N16R8 开发板</td><td class="text-center">1</td><td>ESP32-S3-DevKitC-1 及兼容板，<b>必须是 N16R8</b>（16MB Flash + 8MB PSRAM），固件是按这个配置编译的。板上带两个 USB-C 口的版本都可以。</td></tr>
+    <tr><td class="fw-medium">辉光管</td><td class="text-center">4</td><td>任意 10 个数字（0~9）阴极的辉光管，例如 IN-14、IN-12、IN-16、Z566M 等。阴极和阳极引脚以管子的资料为准。</td></tr>
+    <tr><td class="fw-medium">阳极限流电阻</td><td class="text-center">4</td><td>直插电阻，焊在驱动板的 R1~R4 位置（板上默认不焊，方便按管子选阻值）。阻值请参考所用辉光管的资料：阻值 ≈（高压 − 维持电压）÷ 工作电流，例如 170V、维持电压 140V、电流 1.5mA 时约 20kΩ。功率选 1/4W 以上。</td></tr>
+    <tr><td class="fw-medium">冒号限流电阻</td><td class="text-center">2</td><td>直插电阻，焊在驱动板的 R5、R6 位置（板上默认不焊），<b>不焊冒号不亮</b>。原理图参考值 100kΩ，也可以按所用氖泡的资料选择。</td></tr>
+    <tr><td class="fw-medium">冒号氖泡</td><td class="text-center">2</td><td>例如 INS-1 或 NE-2 小氖泡，上下两个点各一个。</td></tr>
+    <tr><td class="fw-medium">12V 电源适配器</td><td class="text-center">1</td><td>12V 直流、1A 以上，插头 5.5×2.1mm、内正外负。</td></tr>
+    <tr><td class="fw-medium">杜邦线（母对母）</td><td class="text-center">8</td><td>连接驱动板右端的 8 针排针和开发板，长度 10~20cm 即可，越短越稳定。</td></tr>
+    <tr><td class="fw-medium">导线</td><td class="text-center">5</td><td>连接驱动板和 NCH6300HV 的接线端子（12V、SHDN、GND、HV、GND），建议 AWG 20~22。</td></tr>
+    <tr><td class="fw-medium">USB-C 数据线</td><td class="text-center">1</td><td>烧录固件用，必须是能传数据的线。</td></tr>
+  </tbody>
+</table></div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">可选的物料</h3></div>
+<div class="table-responsive"><table class="table table-vcenter card-table">
+  <thead><tr><th>物料</th><th>作用</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td class="fw-medium">RTC 时钟模块</td><td>断电后时间不丢</td><td>支持 RX8900CE、DS3231SN、PCF8563、DS1307。不接 RTC 也能用：联网后自动校时，但断电重启要等联网后才有正确时间。</td></tr>
+    <tr><td class="fw-medium">亮度传感器（光敏）</td><td>自动亮度</td><td>不接时只能手动调亮度，固件开机会自动检测有没有接。</td></tr>
+    <tr><td class="fw-medium">红外接收头</td><td>红外遥控</td><td>3.3V 供电的一体化红外接收头（如 VS1838B）。</td></tr>
+    <tr><td class="fw-medium">语音模块 YX6100 + 喇叭</td><td>语音报时、闹钟音乐</td><td>5V 供电，串口连接开发板。</td></tr>
+    <tr><td class="fw-medium">RGB 灯带</td><td>背景灯</td><td>5V 的 WS2812 / SK6812 灯带，4~32 颗。</td></tr>
+    <tr><td class="fw-medium">状态灯（红、绿 LED）</td><td>显示联网等状态</td><td>各串一个 1kΩ 左右的电阻。</td></tr>
+    <tr><td class="fw-medium">74AHCT125 电平转换</td><td>提高稳定性</td><td>ESP32 输出 3.3V，NTDB4 上的 74HC595 用 5V 供电。大多数情况下能正常工作；如果出现显示乱码、偶尔闪乱，可以在 DATA、OE、STCP、SHCP 四根线上加一片 5V 供电的 74AHCT125。详见“常见问题”。</td></tr>
+  </tbody>
+</table></div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">工具</h3></div><div class="card-body">
+  <ul class="mb-0">
+    <li>电烙铁、焊锡：焊阳极电阻、把排线焊到辉光管和氖泡引脚上。</li>
+    <li>万用表：调高压、检查有没有短路。</li>
+    <li>小一字螺丝刀：按下接线端子的按压口，插入导线。</li>
+    <li>Windows 电脑：用乐鑫官方的 Flash Download Tool 烧录固件。</li>
+  </ul>
+</div></div>
+</div>

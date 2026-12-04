@@ -1,0 +1,48 @@
+<div class="doc">
+<div class="row row-cards">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body">
+      <p class="doc-lead mb-3">这份说明介绍如何用 Omnixie 的 <b>NTDB4 辉光管驱动板</b>、<b>NCH6300HV 高压模块</b>和一块 <b>ESP32-S3 N16R8 开发板</b>，配合 <b>Omnixie_X_DIYkit</b> 固件，组装一台完整的 4 管辉光钟（时 : 分），带冒号闪烁。</p>
+      <p class="mb-0">固件装好以后，所有设置都在手机或电脑的浏览器里完成：连接 Wi-Fi、网络校时、亮度、数字切换特效、冒号特效、闹钟、整点报时、定时开关机、防阴极中毒，以及 DIY 硬件的引脚设置。可选接上 RTC 时钟模块、亮度传感器、红外接收头、语音模块和 RGB 灯带。</p>
+    </div></div>
+    <div class="card"><div class="card-header"><h3 class="card-title">整体连接</h3></div><div class="card-body">
+      <a href="wiring.html" class="doc-fig doc-fig-fit d-block"><img src="assets/img/system.svg" alt="NTDB4 系统连接图"></a>
+      <div class="doc-fig-cap">12V 电源接 NTDB4，NTDB4 再把 12V 送给 NCH6300HV、把 5V 送给 ESP32；NCH6300HV 产生的 170V 高压回到 NTDB4，经阳极电阻点亮辉光管。点图片看详细接线说明。</div>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header"><h3 class="card-title">步骤</h3></div><div class="list-group list-group-flush">
+      <a href="bom.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">1</span><div><div class="fw-medium">准备物料</div><div class="text-secondary small">驱动板、高压模块、开发板、辉光管、电阻等</div></div></a>
+      <a href="wiring.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">2</span><div><div class="fw-medium">焊接和连接</div><div class="text-secondary small">阳极电阻、管子排线、高压模块、开发板</div></div></a>
+      <a href="flash.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">3</span><div><div class="fw-medium">烧录固件</div><div class="text-secondary small">用 USB 线把 Omnixie_X_DIYkit 烧进开发板</div></div></a>
+      <a href="setup.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">4</span><div><div class="fw-medium">网页设置</div><div class="text-secondary small">连 Wi-Fi、DIY 硬件设置、管数和引脚映射</div></div></a>
+      <a href="faq.html" class="list-group-item list-group-item-action doc-step"><span class="doc-num">5</span><div><div class="fw-medium">常见问题</div><div class="text-secondary small">不亮、数字乱、冒号不闪……</div></div></a>
+    </div></div>
+    <div class="alert alert-danger mt-3 mb-0" role="alert">
+      <h4 class="alert-title">注意高压</h4>
+      <div class="text-secondary">NCH6300HV 输出约 170V 直流电压。通电时不要用手触碰高压模块、驱动板背面、阳极电阻和辉光管引脚；接线、焊接前一定先断电，并等 1 分钟让电容放电。</div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card"><div class="card-header"><h3 class="card-title">NTDB4 做了什么</h3></div><div class="card-body">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3"><div class="fw-medium mb-1">驱动 4 支辉光管</div><div class="text-secondary">板上 5 片 74HC595 串联（共 40 位）和 40 个 A42 高压三极管，每支管 10 位，正好对应数字 0~9。</div></div>
+        <div class="col-md-6 col-lg-3"><div class="fw-medium mb-1">冒号单独控制</div><div class="text-secondary">冒号由排针上的 COLON 脚经 A42 驱动，和固件“冒号由 1 个 GPIO 控制”的模式完全对应。</div></div>
+        <div class="col-md-6 col-lg-3"><div class="fw-medium mb-1">电源都在板上</div><div class="text-secondary">12V 输入，板上降压出 5V 给开发板；接线端子直接接 NCH6300HV 的输入和高压输出，颜色一一对应。</div></div>
+        <div class="col-md-6 col-lg-3"><div class="fw-medium mb-1">只占 8 根线</div><div class="text-secondary">和开发板之间只有 DATA、OE、STCP、SHCP、COLON、ON/OFF 六根信号线，加上 5V 和 GND。</div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="col-12">
+    <div class="card"><div class="card-header"><h3 class="card-title">相关资料</h3></div><div class="card-body">
+      <ul class="mb-0">
+        <li>NTDB4 产品说明和原理图：<a href="https://docs.omnixie.com/ntdb4.html" target="_blank" rel="noopener">docs.omnixie.com/ntdb4.html</a></li>
+        <li>NCH6300HV 高压模块：<a href="https://omnixie.com/products/nch6300hv-nixie-hv-power-module" target="_blank" rel="noopener">omnixie.com</a></li>
+        <li>固件装好以后，时钟网页的“高级设置 → DIY 硬件设置”页面顶部会按你的设置画出实时的系统连接图，接线时可以对照。</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+</div>

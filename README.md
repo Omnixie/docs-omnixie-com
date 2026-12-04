@@ -30,6 +30,17 @@ Served at **https://docs.omnixie.com** via GitHub Pages.
 - Custom CSS design system (`styles/omnixie-brand.css`) - dark-first theme with Nixie amber glow aesthetic
 - Inter typeface
 
+## NTDB4 x Omnixie X DIY Kit guide (`/ntdb4-diy-kit/`)
+
+Bilingual (EN / 中文) step-by-step guide. Page bodies live in `tools/ntdb4-guide/pages/<lang>/<page>.html`;
+the site nav, hero, tabs and footer come from `tools/ntdb4-guide/build.py`. After editing, run:
+
+```
+python3 tools/ntdb4-guide/build.py
+```
+
+`ntdb4-diy-kit/assets/site-theme.css` restyles Tabler to the docs.omnixie.com brand look.
+
 ## Deployment
 
 Hosted on **GitHub Pages** (deploy from `main` branch). Any push to `main` publishes automatically.

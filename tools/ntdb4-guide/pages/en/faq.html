@@ -1,0 +1,90 @@
+<div class="doc">
+<div class="row row-cards">
+<div class="col-lg-8">
+  <div class="card"><div class="card-body p-0"><div class="accordion accordion-flush" id="faq">
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">The tubes don't light at all</button></h2>
+      <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">
+        <ol class="mb-0">
+          <li>Measure between the HV 170V and GND terminals on the NTDB4: you should see the voltage you set (e.g. 170V).</li>
+          <li>No HV: check that the NCH6300HV has 12V on VIN, that its SHDN goes to the SHDN terminal of the NTDB4, that ESP32 GPIO1 goes to header pin ON/OFF, and that “DIY Hardware → HV switch” is GPIO1, Active high.</li>
+          <li>HV present but no light: check that resistors R1–R4 are soldered, that the cable's anode (red wire) is on the tube's anode, and that the clock isn't in its scheduled-off period.</li>
+        </ol>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Wrong digits, or only some digits light</button></h2>
+      <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p>In “Nixie Tube Settings”, choose “Customized” and redo the pin mapping: for each position the page lights, pick the digit you see on the tube. Wired as per the silkscreen, the result is Pin0–Pin9 = <b class="doc-mono">7 6 1 8 3 2 5 4 0 9</b>.</p>
+        <p class="mb-0">If only one tube is wrong, it is wired differently from the others - re-solder it in the same order.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">Hours and minutes are mirrored</button></h2>
+      <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p class="mb-0">In “DIY Hardware → 74HC595 &amp; Nixie Tubes”, switch “595 chain direction” to the other option and Save &amp; Restart. Or re-plug the Tube1–Tube4 cables in the order hour tens, hour ones, minute tens, minute ones.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">The digits are in the wrong places</button></h2>
+      <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p class="mb-0">Make sure “Nixie Tube Settings → Number of tubes” is 4 (the DIY kit firmware defaults to 6). With 6 or 8, the firmware sends data for 6 or 8 tubes and your 4 tubes show only part of it.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">The colon doesn't light or blink</button></h2>
+      <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <ul class="mb-0">
+          <li>“DIY Hardware → Colons” must be “<b>GPIO</b>”, Colon IO GPIO14, Active high. The default “On the 595 chain” does not apply to the NTDB4.</li>
+          <li>Check that the colon resistors <b>R5 and R6</b> are soldered (not fitted on the board; the colon won't light without them).</li>
+          <li>Check that ESP32 GPIO14 goes to header pin COLON.</li>
+          <li>Check the neon lamps against the socket pins: pins 1 and 2 to one lamp each, pin 3 to the other ends of both lamps. For polarised lamps such as INS-1, the glowing cathode goes to pin 3.</li>
+          <li>The colon effect (Breathe, Blink, On, Off) is chosen on the “Display” page.</li>
+        </ul>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">Occasional garbled digits or glitches</button></h2>
+      <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p>The ESP32 outputs 3.3V while the 74HC595s on the NTDB4 run at 5V, and 3.3V is right at the edge of what a 74HC595 reliably reads as high. Most boards work fine, but some setups pick up interference. Try in order:</p>
+        <ol class="mb-0">
+          <li>Use short jumper wires (about 10cm), keep them away from the HV wire, and make sure GND is connected.</li>
+          <li>Add a <b>74AHCT125</b> on the DATA, OE, STCP and SHCP lines (powered from 5V on the NTDB4's DC 5V header, its OE pins to GND): the four ESP32 lines go to its inputs, its outputs go to the NTDB4 header.</li>
+        </ol>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q7">Brightness doesn't change</button></h2>
+      <div id="q7" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p class="mb-0">Brightness is set through the 595 OE pin: check that GPIO9 goes to header pin OE and that OE is GPIO9 in “DIY Hardware”. Without a light sensor only manual brightness is available.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q8">Can't find the hotspot or open the web page</button></h2>
+      <div id="q8" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <ul class="mb-0">
+          <li>If the clock can't join its saved Wi-Fi, it opens the <span class="doc-mono">Omnixie_X_xxxxxx</span> hotspot again.</li>
+          <li>After joining the hotspot, open <span class="doc-mono">http://192.168.4.1</span>. If your phone warns that the network has no internet, choose to stay connected.</li>
+          <li>Once the clock is online, use the address shown by the setup wizard (e.g. <span class="doc-mono">http://omnixie.local</span>) or the IP from your router. Some Android phones don't support .local addresses - use the IP.</li>
+        </ul>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q9">The time is wrong after a power cut</button></h2>
+      <div id="q9" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p class="mb-0">Without an RTC module the clock relies on network time sync, so after a power cut it shows the correct time only once it is back online (network time sync requires a license). To keep time through power cuts, add an RTC module and select the right chip in “DIY Hardware”.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q10">Can I build a 6- or 8-tube clock?</button></h2>
+      <div id="q10" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p>Yes, with two NTDB4 boards in series: the first board's DOUT header goes to the second board's DATA, and OE, STCP and SHCP are connected in parallel. Tube1 on the second board is the 5th tube, and so on. Then set the number of tubes to 6 or 8 in “Nixie Tube Settings”.</p>
+        <p class="mb-0 text-secondary">With 6 tubes the clock shows hours : minutes : seconds; with 8, two more digits for hundredths of a second. The colons are still driven by the COLON pin and all light together.</p>
+      </div></div></div>
+
+  </div></div></div>
+</div>
+<div class="col-lg-4">
+  <div class="card"><div class="card-header"><h3 class="card-title">Still stuck?</h3></div><div class="card-body">
+    <p>Please send us:</p>
+    <ul class="mb-0">
+      <li>a screenshot of the “System” page (including the “DIY Hardware” card);</li>
+      <li>a screenshot of the system diagram at the top of the “DIY Hardware” page;</li>
+      <li>photos of your wiring;</li>
+      <li>if possible, the boot log from the board's UART port (115200).</li>
+    </ul>
+  </div></div>
+</div>
+</div>
+</div>

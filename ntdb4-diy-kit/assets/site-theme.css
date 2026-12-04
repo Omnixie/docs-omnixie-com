@@ -1,0 +1,163 @@
+/* NTDB4 guide: docs.omnixie.com look on top of Tabler.
+   Brand tokens, top nav, hero, back link and footer are copied from
+   styles/omnixie-brand.css so these pages match the rest of the site.
+   (The full brand stylesheet is not loaded: its .card/.btn/reset rules clash with Tabler.) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --brand-dark: #0F1419;
+  --brand-charcoal: #1A1F2E;
+  --primary-blue: #0EA5E0;
+  --primary-blue-hover: #0B8DC2;
+  --blue-400: #3ABDFF;
+  --neutral-300: #B0B8C4;
+  --neutral-400: #8892A0;
+  --neutral-500: #636E7E;
+  --surface-primary: #0F1419;
+  --surface-elevated: #1A1F2E;
+  --surface-overlay: #242B3D;
+  --text-on-dark: #EBEEF2;
+  --text-muted-on-dark: #8892A0;
+  --border-on-dark: rgba(255, 255, 255, 0.08);
+  --header-gradient: linear-gradient(180deg, #0F1419 0%, #14202E 40%, #1A2D42 70%, #15B4F0 100%);
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --- Tabler retheme: brand dark surfaces, blue primary, Inter --- */
+html[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --tblr-font-sans-serif: var(--font-family);
+  --tblr-body-bg: var(--surface-primary);
+  --tblr-body-bg-rgb: 15, 20, 25;
+  --tblr-body-color: var(--text-on-dark);
+  --tblr-bg-surface: var(--surface-elevated);
+  --tblr-bg-surface-secondary: var(--surface-overlay);
+  --tblr-bg-surface-tertiary: var(--surface-overlay);
+  --tblr-bg-forms: var(--surface-overlay);
+  --tblr-border-color: var(--border-on-dark);
+  --tblr-border-color-translucent: var(--border-on-dark);
+  --tblr-secondary-color: var(--neutral-400);
+  --tblr-secondary: var(--neutral-400);
+  --tblr-primary: var(--primary-blue);
+  --tblr-primary-rgb: 14, 165, 224;
+  --tblr-primary-fg: #fff;
+  --tblr-link-color: var(--primary-blue);
+  --tblr-link-color-rgb: 14, 165, 224;
+  --tblr-link-hover-color: var(--blue-400);
+  --tblr-link-hover-color-rgb: 58, 189, 255;
+}
+body {
+  font-family: var(--font-family);
+  background: var(--surface-primary);
+  color: var(--text-on-dark);
+  -webkit-font-smoothing: antialiased;
+}
+.card { border: 1px solid rgba(255, 255, 255, 0.04); box-shadow: none; }
+.card-header { border-bottom-color: var(--border-on-dark); }
+.btn-primary { --tblr-btn-bg: var(--primary-blue); --tblr-btn-hover-bg: var(--primary-blue-hover); --tblr-btn-border-color: transparent; --tblr-btn-hover-border-color: transparent; --tblr-btn-color: #fff; }
+
+/* --- Page shell --- */
+.page-shell { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 768px) { .page-shell { padding: 0 16px; } }
+
+/* --- Top navigation (from omnixie-brand.css) --- */
+.top-nav {
+  position: fixed; top: 0; left: 0; right: 0; height: 64px;
+  background: var(--brand-dark); border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; z-index: 1030; backdrop-filter: blur(12px) saturate(150%);
+}
+.top-nav__logo img { height: 28px; width: auto; display: block; }
+.top-nav__links { display: flex; align-items: center; gap: 32px; }
+.top-nav__link {
+  color: var(--neutral-400); font-size: 15px; font-weight: 600; text-decoration: none;
+  padding: 8px 0; position: relative; transition: color 200ms ease-out;
+}
+.top-nav__link:hover { color: var(--primary-blue); text-decoration: none; }
+.top-nav__actions { display: flex; align-items: center; gap: 16px; }
+.top-nav__lang {
+  color: var(--neutral-300); font-size: 14px; font-weight: 600; text-decoration: none;
+  padding: 6px 12px; border: 1px solid var(--border-on-dark); border-radius: 6px;
+}
+.top-nav__lang:hover { color: var(--primary-blue); border-color: var(--primary-blue); text-decoration: none; }
+.top-nav__shop {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 6px;
+  background: var(--primary-blue); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.top-nav__shop:hover { background: var(--primary-blue-hover); color: #fff; text-decoration: none; }
+.mobile-nav-toggle { display: none; background: none; border: none; color: var(--text-on-dark); cursor: pointer; padding: 8px; }
+.mobile-nav {
+  display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 1029;
+  background: var(--surface-elevated); border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 16px 24px; flex-direction: column; gap: 12px;
+}
+.mobile-nav--open { display: flex; }
+.mobile-nav a {
+  color: var(--neutral-300); font-size: 16px; font-weight: 600; padding: 12px 0;
+  border-bottom: 1px solid var(--border-on-dark); text-decoration: none;
+}
+.mobile-nav a:hover { color: var(--primary-blue); }
+.mobile-nav a:last-child { border-bottom: none; }
+@media (max-width: 768px) {
+  .top-nav { padding: 0 16px; }
+  .top-nav__links, .top-nav__shop { display: none; }
+  .mobile-nav-toggle { display: flex; align-items: center; }
+}
+
+/* --- Hero (product-hero, compact: no product photo) --- */
+.product-hero { background: var(--header-gradient); padding: 112px 0 48px; text-align: center; }
+.product-hero__eyebrow { color: #E8A04C; font-size: 14px; font-weight: 600; letter-spacing: .04em; margin-bottom: 8px; }
+.product-hero__name { font-size: 36px; font-weight: 700; line-height: 1.25; color: #fff; margin-bottom: 12px; }
+.product-hero__subtitle { font-size: 18px; color: var(--neutral-300); margin: 0; }
+@media (max-width: 768px) {
+  .product-hero { padding: 96px 0 36px; }
+  .product-hero__name { font-size: 28px; }
+  .product-hero__subtitle { font-size: 16px; }
+}
+
+/* --- Back link + guide section tabs --- */
+.guide-shell { padding-top: 32px; }
+.guide-crumbs { display: flex; gap: 24px; flex-wrap: wrap; }
+.back-nav {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--neutral-400);
+  font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 24px;
+}
+.back-nav:hover { color: var(--primary-blue); text-decoration: none; }
+.guide-tabs {
+  display: flex; gap: 4px; overflow-x: auto; margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-on-dark); scrollbar-width: none;
+}
+.guide-tabs::-webkit-scrollbar { display: none; }
+.guide-tab {
+  flex-shrink: 0; padding: 10px 16px; color: var(--neutral-400); font-size: 15px; font-weight: 600;
+  text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap;
+}
+.guide-tab:hover { color: var(--primary-blue); text-decoration: none; }
+.guide-tab--active { color: var(--primary-blue); border-bottom-color: var(--primary-blue); }
+
+/* anchors (#tubes etc.) should land below the fixed nav */
+[id] { scroll-margin-top: 80px; }
+
+/* --- Footer (from omnixie-brand.css) --- */
+.site-footer { background: var(--brand-charcoal); border-top: 1px solid var(--border-on-dark); padding: 40px 0; margin-top: 48px; }
+.site-footer__inner { display: flex; align-items: center; justify-content: space-between; }
+.site-footer__brand { display: flex; align-items: center; gap: 16px; }
+.site-footer__brand img { height: 24px; width: auto; opacity: .7; }
+.site-footer__tagline { font-size: 14px; color: var(--text-muted-on-dark); font-style: italic; }
+.site-footer__links { display: flex; gap: 24px; }
+.site-footer__link { color: var(--neutral-400); font-size: 14px; font-weight: 600; text-decoration: none; }
+.site-footer__link:hover { color: var(--primary-blue); text-decoration: none; }
+.site-footer__copy {
+  font-size: 13px; color: var(--neutral-500); margin-top: 24px; padding-top: 24px;
+  border-top: 1px solid var(--border-on-dark); text-align: center;
+}
+.site-footer__copy a { color: var(--primary-blue); text-decoration: none; }
+@media (max-width: 768px) {
+  .site-footer__inner { flex-direction: column; gap: 24px; text-align: center; }
+  .site-footer__links { flex-wrap: wrap; justify-content: center; }
+}
+@media print { .top-nav, .mobile-nav, .guide-tabs, .guide-crumbs, .site-footer { display: none !important; } .product-hero { padding: 0; background: none; } }
+
+/* card titles: same weight as the main site's section titles */
+.card-title { font-weight: 700; font-size: 18px; color: var(--text-on-dark); }
+.accordion-button { font-weight: 600; }

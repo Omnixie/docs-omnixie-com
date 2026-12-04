@@ -1,0 +1,89 @@
+<div class="doc">
+<div class="row row-cards">
+<div class="col-lg-8">
+
+<div class="card"><div class="card-header"><h3 class="card-title">1. First power-up: connect to Wi-Fi</h3></div><div class="card-body">
+  <ol class="mb-0">
+    <li>Connect the 12V adapter and turn on the power switch on the NTDB4. The board opens a Wi-Fi hotspot named <b class="doc-mono">Omnixie_X_</b> plus 6 characters of its serial number, with no password.</li>
+    <li>Join the hotspot with your phone; the clock's setup page should pop up. If it doesn't, open <b class="doc-mono">http://192.168.4.1</b> in a browser.</li>
+    <li>Follow the page to choose your home Wi-Fi (2.4GHz only) and enter its password. The clock joins your network and syncs the time; your phone returns to your home Wi-Fi.</li>
+    <li>Then the setup wizard asks for a device name, time zone and DST, and display effects. At the end it shows the clock's address, e.g. <b class="doc-mono">http://omnixie.local</b> - use it (or the IP assigned by your router) to open the clock's web page from now on.</li>
+  </ol>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">2. Device license</h3></div><div class="card-body">
+  <p>The license status is shown on the “System” page. Without a license you can use System info, Wi-Fi, Nixie Tube Settings, display effects and Firmware Update, and try the alarms and chime; <b>network time sync, display formats, LED effects, scheduled on/off and smart home need a license</b>.</p>
+  <p class="mb-0">When you have your 128-digit license code, paste it on the “Device License” page - spaces, line breaks and dashes are fine.</p>
+</div></div>
+
+<div class="card" id="diyhw"><div class="card-header"><h3 class="card-title">3. DIY Hardware</h3></div><div class="card-body">
+  <p>Open “<b>Advanced → DIY Hardware</b>”. The system diagram at the top updates live as you change the settings. Set the NTDB4 up like this (items marked <span class="badge bg-orange-lt">Change</span> differ from the firmware defaults):</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered">
+    <thead><tr><th>Card</th><th>Item</th><th>Set to</th><th></th></tr></thead>
+    <tbody>
+      <tr><td rowspan="5">74HC595 &amp; Nixie Tubes</td><td>DATA (DS)</td><td class="doc-mono">GPIO10</td><td></td></tr>
+      <tr><td>LATCH (STCP)</td><td class="doc-mono">GPIO11</td><td></td></tr>
+      <tr><td>CLOCK (SHCP)</td><td class="doc-mono">GPIO12</td><td></td></tr>
+      <tr><td>OE (brightness)</td><td class="doc-mono">GPIO9</td><td></td></tr>
+      <tr><td>595 chain direction</td><td>1st chip drives the leftmost tube</td><td></td></tr>
+      <tr><td rowspan="3">Colons</td><td>Colon connection</td><td><b>GPIO</b></td><td><span class="badge bg-orange-lt">Change</span></td></tr>
+      <tr><td>Colon IO</td><td class="doc-mono">GPIO14</td><td></td></tr>
+      <tr><td>Active level</td><td>Active high</td><td></td></tr>
+      <tr><td rowspan="2">HV switch</td><td>HV switch</td><td class="doc-mono">GPIO1</td><td></td></tr>
+      <tr><td>HV output enable level</td><td>Active high</td><td></td></tr>
+      <tr><td>RTC Module</td><td>RTC chip</td><td>As fitted; “No RTC module” if none</td><td><span class="badge bg-orange-lt">If needed</span></td></tr>
+      <tr><td>Light Sensor</td><td>Light sensor</td><td>Auto detect; “Not connected” if you are sure there is none</td><td></td></tr>
+      <tr><td>Other Peripherals, RGB backlight, Voice module</td><td>Pins</td><td>As wired; “Not connected” for anything not fitted</td><td><span class="badge bg-orange-lt">If needed</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="mb-0">
+    <li><b>Colon connection must be “GPIO”</b>: the NTDB4's colon is driven by its own COLON pin, not by the 595 chain. The default “On the 595 chain” is for a different wiring.</li>
+    <li>Click “<b>Save &amp; Restart</b>” at the bottom; when the button turns red, <b>click it again</b> to confirm. The clock restarts with the new settings.</li>
+    <li>If hours and minutes are mirrored, set “595 chain direction” to “1st chip drives the rightmost tube” and save.</li>
+  </ul>
+</div></div>
+
+<div class="card" id="tube"><div class="card-header"><h3 class="card-title">4. Nixie Tube Settings</h3></div><div class="card-body">
+  <p>Open “<b>Advanced → Nixie Tube Settings</b>”:</p>
+  <ol>
+    <li><b>Set Number of tubes to 4.</b> The DIY kit firmware defaults to 6 - this must be changed.</li>
+    <li><b>Set Model to “Customized”</b>, then do the <b>Pin mapping</b>: the page lights Pin0–Pin9 one after another, a digit flashes on the tubes, and you pick the digit you see - 10 steps in all. The mapping is saved only when all 10 are assigned with no duplicates.</li>
+    <li>If you soldered according to <a href="wiring.html#tubes">Wiring → Nixie tubes</a>, the result is:</li>
+  </ol>
+  <div class="table-responsive"><table class="table table-sm table-bordered text-center doc-mono w-auto">
+    <thead><tr><th class="text-start">Pin</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr></thead>
+    <tbody><tr><th class="text-start">Digit</th><td>7</td><td>6</td><td>1</td><td>8</td><td>3</td><td>2</td><td>5</td><td>4</td><td>0</td><td>9</td></tr></tbody>
+  </table></div>
+  <p class="mb-0 text-secondary">When all 4 tubes are wired the same way, one setup fixes them all. If one tube shows different digits from the others, that tube is wired differently and needs to be re-soldered to match.</p>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">5. Display and other features</h3></div><div class="card-body">
+  <ul class="mb-0">
+    <li><b>Display</b>: brightness, digit transition (Instant / Fade / Crossfade / Flip), colon effect (Breathe / Blink / On / Off), 12/24-hour format and date display. A live preview is shown at the top. Without a light sensor only manual brightness is available.</li>
+    <li><b>Time Sync</b>: NTP server and time zone. Without an RTC module the clock syncs the time each time it comes online after power-up.</li>
+    <li><b>Nixie Tube Settings → Cathode Poisoning Prevention</b>: keep it on. It cycles every digit periodically to extend tube life.</li>
+    <li><b>Alarms, chime, scheduled on/off</b>: set as you like. Spoken time needs the voice module.</li>
+  </ul>
+</div></div>
+
+</div>
+<div class="col-lg-4">
+  <div class="card"><div class="card-header"><h3 class="card-title">Check your settings</h3></div><div class="card-body">
+    <p>The “<b>DIY Hardware</b>” card at the bottom of the “System” page lists the board, tube count, pin mapping, 595 pins, colon wiring, RTC, light sensor and other IOs currently in use.</p>
+    <p class="mb-0">The “DIY Hardware” box at the top shows “4 nixie tubes” and whether a light sensor is present.</p>
+  </div></div>
+  <div class="card"><div class="card-header"><h3 class="card-title">Defaults at a glance</h3></div>
+  <table class="table table-sm card-table doc-kv"><tbody>
+    <tr><td>Hotspot name</td><td class="doc-mono">Omnixie_X_xxxxxx</td></tr>
+    <tr><td>Hotspot address</td><td class="doc-mono">192.168.4.1</td></tr>
+    <tr><td>Tubes</td><td>6 → <b>change to 4</b></td></tr>
+    <tr><td>Colon</td><td>595 chain → <b>change to GPIO</b></td></tr>
+    <tr><td>Brightness</td><td>Manual</td></tr>
+  </tbody></table></div>
+  <div class="card"><div class="card-header"><h3 class="card-title">Factory reset</h3></div><div class="card-body">
+    <p class="mb-2 text-secondary">“Advanced → Factory Reset” restores the display, alarm, chime, cathode-poisoning-prevention and scheduled on/off settings; the setup wizard runs again the next time you open the web page.</p>
+    <p class="mb-0 text-secondary">Wi-Fi, license, DIY hardware settings, tube count and pin mapping are kept. To wipe everything, erase the flash with Flash Download Tool and flash again.</p>
+  </div></div>
+</div>
+</div>
+</div>

@@ -2,3 +2,4 @@
 *.ftpquota
 deploy_key
 deploy_key.pub
+.gstack/

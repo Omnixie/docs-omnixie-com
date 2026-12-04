@@ -1,0 +1,71 @@
+<div class="doc">
+<div class="row row-cards">
+<div class="col-lg-8">
+
+<div class="card"><div class="card-header"><h3 class="card-title">1. 准备</h3></div><div class="card-body">
+  <ul class="mb-0">
+    <li><b>烧录工具</b>：乐鑫官方的 <a href="https://www.espressif.com/zh-hans/support/download/other-tools" target="_blank" rel="noopener">Flash Download Tool</a>（Windows），下载后解压即可运行。</li>
+    <li><b>固件</b>：Omnixie_X_DIYkit 固件，一共 4 个文件：<span class="doc-mono">bootloader.bin</span>、<span class="doc-mono">partitions.bin</span>、<span class="doc-mono">boot_app0.bin</span>、<span class="doc-mono">firmware.bin</span>。</li>
+    <li><b>驱动</b>：用开发板上标着 <b>UART</b>（或 COM）的 USB 口时，电脑需要 CH343 串口驱动（Windows 10/11 一般会自动安装）；标着 USB 的口用的是 ESP32-S3 自带的 USB，不需要驱动。两个口都可以烧录。</li>
+  </ul>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">2. 选择芯片</h3></div><div class="card-body">
+  <p>打开 Flash Download Tool，在第一个窗口里选：</p>
+  <table class="table table-sm doc-kv mb-0 w-auto"><tbody>
+    <tr><td>ChipType</td><td class="doc-mono fw-bold">ESP32-S3</td></tr>
+    <tr><td>WorkMode</td><td class="doc-mono fw-bold">Develop</td></tr>
+    <tr><td>LoadMode</td><td class="doc-mono fw-bold">USB</td></tr>
+  </tbody></table>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">3. 文件和地址</h3></div><div class="card-body">
+  <p>在主窗口里加入 4 个文件，地址照下表填，<b>4 行都要勾上</b>：</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered w-auto">
+    <thead><tr><th>文件</th><th>地址</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-mono">bootloader.bin</td><td class="doc-mono fw-bold">0x0</td></tr>
+      <tr><td class="doc-mono">partitions.bin</td><td class="doc-mono fw-bold">0x8000</td></tr>
+      <tr><td class="doc-mono">boot_app0.bin</td><td class="doc-mono fw-bold">0xe000</td></tr>
+      <tr><td class="doc-mono">firmware.bin</td><td class="doc-mono fw-bold">0x10000</td></tr>
+    </tbody>
+  </table></div>
+  <div class="alert alert-warning mb-0">ESP32-S3 的 bootloader 地址是 <b>0x0</b>。如果照着 ESP32 的教程写成 0x1000，开发板会启动不了。</div>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">4. 下面的参数</h3></div><div class="card-body">
+  <table class="table table-sm doc-kv mb-3 w-auto"><tbody>
+    <tr><td>SPI SPEED</td><td class="doc-mono fw-bold">80MHz</td></tr>
+    <tr><td>SPI MODE</td><td><span class="doc-mono fw-bold">DIO</span><span class="text-secondary ms-2">固件启动后会自己切换到更快的模式，不影响速度</span></td></tr>
+    <tr><td>FLASH SIZE</td><td class="doc-mono fw-bold">16MB<span class="text-secondary ms-2 font-sans-serif fw-normal">（如果有这一项）</span></td></tr>
+    <tr><td>DoNotChgBin</td><td>勾上</td></tr>
+    <tr><td>COM</td><td>选开发板的串口</td></tr>
+    <tr><td>BAUD</td><td><span class="doc-mono fw-bold">921600</span><span class="text-secondary ms-2">烧录失败就降到 460800 或 115200</span></td></tr>
+  </tbody></table>
+  <ol class="mb-0">
+    <li><b>第一次烧录</b>：先点 <b>ERASE</b> 全片擦除，再点 <b>START</b>。这样开发板里以前的程序和设置会清干净，开机就是 DIY 套件的默认配置。</li>
+    <li>烧录完成后按一下开发板的 <b>RST</b> 键，固件就开始运行。</li>
+  </ol>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">连不上开发板时</h3></div><div class="card-body">
+  <p class="mb-2">按住开发板的 <b>BOOT</b> 键，按一下 <b>RST</b>，再松开 BOOT，开发板就进入下载模式，然后点 START。烧完按一下 RST 运行。</p>
+  <p class="mb-0 text-secondary">还是不行的话：换一根能传数据的 USB 线；在设备管理器里确认串口号；把 BAUD 降到 115200。</p>
+</div></div>
+
+</div>
+<div class="col-lg-4">
+  <div class="card"><div class="card-header"><h3 class="card-title">以后升级固件</h3></div><div class="card-body">
+    <p>固件装好、连上 Wi-Fi 以后，以后的升级都在时钟网页的“<b>高级设置 → 固件升级</b>”里在线完成，不用再接 USB。</p>
+    <p class="mb-0 text-secondary">如果一定要用 USB 更新，只烧 <span class="doc-mono">firmware.bin</span>（地址 0x10000）就行，<b>不要擦除</b>，网页上的设置会保留。</p>
+  </div></div>
+  <div class="card"><div class="card-header"><h3 class="card-title">看运行日志（可选）</h3></div><div class="card-body">
+    <p class="mb-2">接开发板标着 <b>UART</b> 的口，用串口工具以 <b class="doc-mono">115200</b> 打开，就能看到启动信息，例如找到的 RTC、亮度传感器检测结果、Wi-Fi 连接情况。</p>
+    <p class="mb-0 text-secondary">排查问题时把日志发给我们，会快很多。</p>
+  </div></div>
+  <div class="card"><div class="card-header"><h3 class="card-title">烧好以后</h3></div><div class="card-body">
+    <p class="mb-0">开发板会开一个名字以 <b class="doc-mono">Omnixie_X_</b> 开头的 Wi-Fi 热点，接下来按“<a href="setup.html">网页设置</a>”完成设置。</p>
+  </div></div>
+</div>
+</div>
+</div>
