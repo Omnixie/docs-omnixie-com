@@ -5,7 +5,7 @@
 <div class="card"><div class="card-header"><h3 class="card-title">1. Preparation</h3></div><div class="card-body">
   <ul class="mb-0">
     <li><b>Flashing tool</b>: Espressif's <a href="https://www.espressif.com/en/support/download/other-tools" target="_blank" rel="noopener">Flash Download Tool</a> (Windows). Unzip and run it.</li>
-    <li><b>Firmware</b>: Omnixie_X_DIYkit, 4 files: <span class="doc-mono">bootloader.bin</span>, <span class="doc-mono">partitions.bin</span>, <span class="doc-mono">boot_app0.bin</span>, <span class="doc-mono">firmware.bin</span>.</li>
+    <li><b>Firmware</b>: Omnixie_X_DIYkit v1.0.0 (<a href="#download">download</a>), 4 files: <span class="doc-mono">bootloader.bin</span>, <span class="doc-mono">partitions.bin</span>, <span class="doc-mono">boot_app0.bin</span>, <span class="doc-mono">firmware.bin</span>.</li>
     <li><b>Driver</b>: the board's USB port marked <b>UART</b> (or COM) needs the CH343 serial driver (Windows 10/11 usually installs it automatically). The port marked USB uses the ESP32-S3's built-in USB and needs no driver. Either port can be used for flashing.</li>
   </ul>
 </div></div>
@@ -55,6 +55,15 @@
 
 </div>
 <div class="col-lg-4">
+  <div class="card" id="download"><div class="card-header"><h3 class="card-title">Download firmware</h3></div><div class="card-body">
+    <p class="text-secondary mb-3">Omnixie_X_DIYkit v1.0.0 · built 2026-11-23</p>
+    <a class="btn btn-primary w-100 mb-3" href="firmware/v1.0.0/Omnixie_X_DIYkit_v1.0.0.zip" download>Download all 4 files (.zip)</a>
+    <p class="mb-2 small">Or download the files one by one:</p>
+    <div class="list-group mb-3"><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/bootloader.bin" download>bootloader.bin</a><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/partitions.bin" download>partitions.bin</a><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/boot_app0.bin" download>boot_app0.bin</a><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/firmware.bin" download>firmware.bin</a></div>
+    <p class="mb-2 small">Single full image (flash at <b class="doc-mono">0x0</b> instead of the 4 files):</p>
+    <div class="list-group mb-3"><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/Omnixie_X_DIYkit_v1.0.0_full.bin" download>Omnixie_X_DIYkit_v1.0.0_full.bin</a></div>
+    <a class="small" href="firmware/v1.0.0/SHA256SUMS.txt">SHA256 checksums</a>
+  </div></div>
   <div class="card"><div class="card-header"><h3 class="card-title">Later updates</h3></div><div class="card-body">
     <p>Once the clock is on Wi-Fi, update it online from “<b>Advanced → Firmware Update</b>” on its web page - no USB needed.</p>
     <p class="mb-0 text-secondary">If you must update over USB, flash only <span class="doc-mono">firmware.bin</span> (address 0x10000) and <b>do not erase</b>; your settings are kept.</p>

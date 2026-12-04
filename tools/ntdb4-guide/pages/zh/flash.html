@@ -5,7 +5,7 @@
 <div class="card"><div class="card-header"><h3 class="card-title">1. 准备</h3></div><div class="card-body">
   <ul class="mb-0">
     <li><b>烧录工具</b>：乐鑫官方的 <a href="https://www.espressif.com/zh-hans/support/download/other-tools" target="_blank" rel="noopener">Flash Download Tool</a>（Windows），下载后解压即可运行。</li>
-    <li><b>固件</b>：Omnixie_X_DIYkit 固件，一共 4 个文件：<span class="doc-mono">bootloader.bin</span>、<span class="doc-mono">partitions.bin</span>、<span class="doc-mono">boot_app0.bin</span>、<span class="doc-mono">firmware.bin</span>。</li>
+    <li><b>固件</b>：Omnixie_X_DIYkit v1.0.0（<a href="#download">点此下载</a>），一共 4 个文件：<span class="doc-mono">bootloader.bin</span>、<span class="doc-mono">partitions.bin</span>、<span class="doc-mono">boot_app0.bin</span>、<span class="doc-mono">firmware.bin</span>。</li>
     <li><b>驱动</b>：用开发板上标着 <b>UART</b>（或 COM）的 USB 口时，电脑需要 CH343 串口驱动（Windows 10/11 一般会自动安装）；标着 USB 的口用的是 ESP32-S3 自带的 USB，不需要驱动。两个口都可以烧录。</li>
   </ul>
 </div></div>
@@ -55,6 +55,15 @@
 
 </div>
 <div class="col-lg-4">
+  <div class="card" id="download"><div class="card-header"><h3 class="card-title">下载固件</h3></div><div class="card-body">
+    <p class="text-secondary mb-3">Omnixie_X_DIYkit v1.0.0 · 2026-11-23 编译</p>
+    <a class="btn btn-primary w-100 mb-3" href="firmware/v1.0.0/Omnixie_X_DIYkit_v1.0.0.zip" download>下载全部 4 个文件（.zip）</a>
+    <p class="mb-2 small">也可以逐个下载：</p>
+    <div class="list-group mb-3"><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/bootloader.bin" download>bootloader.bin</a><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/partitions.bin" download>partitions.bin</a><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/boot_app0.bin" download>boot_app0.bin</a><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/firmware.bin" download>firmware.bin</a></div>
+    <p class="mb-2 small">完整镜像（只烧这一个文件，地址 <b class="doc-mono">0x0</b>，代替上面 4 个）：</p>
+    <div class="list-group mb-3"><a class="list-group-item list-group-item-action doc-mono" href="firmware/v1.0.0/Omnixie_X_DIYkit_v1.0.0_full.bin" download>Omnixie_X_DIYkit_v1.0.0_full.bin</a></div>
+    <a class="small" href="firmware/v1.0.0/SHA256SUMS.txt">SHA256 校验值</a>
+  </div></div>
   <div class="card"><div class="card-header"><h3 class="card-title">以后升级固件</h3></div><div class="card-body">
     <p>固件装好、连上 Wi-Fi 以后，以后的升级都在时钟网页的“<b>高级设置 → 固件升级</b>”里在线完成，不用再接 USB。</p>
     <p class="mb-0 text-secondary">如果一定要用 USB 更新，只烧 <span class="doc-mono">firmware.bin</span>（地址 0x10000）就行，<b>不要擦除</b>，网页上的设置会保留。</p>
