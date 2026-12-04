@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>FAQ - NTDB4 × Omnixie X DIY Kit - Omnixie</title>
+<meta name="description" content="Build a complete 4-tube nixie clock with the Omnixie NTDB4 nixie tube driver board, the NCH6300HV HV module and an ESP32-S3 board running the Omnixie_X_DIYkit firmware."/>
+<link rel="alternate" hreflang="zh-CN" href="../zh/faq.html"/>
+<link rel="alternate" hreflang="en" href="../en/faq.html"/>
+<link rel="icon" href="../assets/img/logo_small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/logo_small.png">
+<script>(function(){var t;try{t=localStorage.getItem("omxDocTheme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-bs-theme",t);})();</script>
+<link href="../assets/tabler.min.css" rel="stylesheet"/>
+<link href="../assets/doc.css?v=202611231642" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+<header class="navbar navbar-expand-md d-print-none" data-bs-theme="dark"><div class="container-xl">
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+  <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3"><a href="index.html"><img src="../assets/img/logo.svg" width="126" height="34" alt="Omnixie" class="navbar-brand-image"></a></h1>
+  <div class="navbar-nav flex-row order-md-last align-items-center">
+    <div class="nav-item d-none d-md-flex me-3"><a href="https://omnixie.cn" class="btn" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><span>Omnixie</span></a></div>
+    <div class="nav-item me-2"><a href="#" class="nav-link px-0" id="themeBtn" title="Light / dark mode" aria-label="Light / dark mode"><span class="doc-ico-dark"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></span><span class="doc-ico-light"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg></span></a></div>
+    <div class="nav-item dropdown"><a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Language"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M7 4c0 4.846 0 7 .5 8"/><path d="M10 8.5c0 2.286 -2 4.5 -3.5 4.5s-2.5 -1.135 -2.5 -2c0 -2 1 -3 3 -3s5 .57 5 2.857c0 1.524 -.667 2.571 -2 3.143"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg><span class="d-none d-xl-inline ps-2">English</span></a>
+      <div class="dropdown-menu dropdown-menu-end">
+        <a class="dropdown-item" href="../zh/faq.html" data-lang="zh"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-cn" viewBox="0 0 512 512" class="icon dropdown-item-icon"> <defs> <path id="cn-star" fill="#ff0" d="M1-.3-.7.8 0-1 .6.8-1-.3z"/> </defs> <path fill="#ee1c25" d="M0 0h512v512H0z"/> <use xlink:href="#cn-star" width="30" height="20" transform="matrix(76.8 0 0 76.8 128 128)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-121 142.6 -47) scale(25.5827)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-98.1 198 -82) scale(25.6)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-74 272.4 -114) scale(25.6137)"/> <use xlink:href="#cn-star" width="30" height="20" transform="matrix(16 -19.968 19.968 16 256 230.4)"/> </svg> 简体中文</a>
+        <a class="dropdown-item active" href="../en/faq.html" data-lang="en"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-gb" viewBox="0 0 512 512" class="icon dropdown-item-icon"> <path fill="#012169" d="M0 0h512v512H0z"/> <path fill="#FFF" d="M512 0v64L322 256l190 187v69h-67L254 324 68 512H0v-68l186-187L0 74V0h62l192 188L440 0z"/> <path fill="#C8102E" d="m184 324 11 34L42 512H0v-3l184-185zm124-12 54 8 150 147v45L308 312zM512 0 320 196l-4-44L466 0h46zM0 1l193 189-59-8L0 49V1z"/> <path fill="#FFF" d="M176 0v512h160V0H176zM0 176v160h512V176H0z"/> <path fill="#C8102E" d="M0 208v96h512v-96H0zM208 0v512h96V0h-96z"/> </svg> English</a>
+      </div></div>
+  </div>
+</div></header>
+<div class="navbar-expand-md"><div class="collapse navbar-collapse" id="navbar-menu"><div class="navbar"><div class="container-xl"><ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link" href="index.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></span><span class="nav-link-title">Overview</span></a></li>
+<li class="nav-item"><a class="nav-link" href="bom.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg></span><span class="nav-link-title">Parts</span></a></li>
+<li class="nav-item"><a class="nav-link" href="wiring.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z"/><path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z"/><path d="M3 21l2.5 -2.5"/><path d="M18.5 5.5l2.5 -2.5"/><path d="M10 11l-2 2"/><path d="M13 14l-2 2"/></svg></span><span class="nav-link-title">Wiring</span></a></li>
+<li class="nav-item"><a class="nav-link" href="flash.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg></span><span class="nav-link-title">Flashing</span></a></li>
+<li class="nav-item"><a class="nav-link" href="setup.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg></span><span class="nav-link-title">Web setup</span></a></li>
+<li class="nav-item active"><a class="nav-link" href="faq.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 17l0 .01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/></svg></span><span class="nav-link-title">FAQ</span></a></li>
+</ul></div></div></div></div>
+<div class="page-wrapper">
+<div class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center"><div class="col">
+  <div class="page-pretitle">NTDB4 × Omnixie X DIY Kit · User guide</div>
+  <h2 class="page-title">FAQ</h2>
+</div></div></div></div>
+<div class="page-body"><div class="container-xl">
+<div class="doc">
+<div class="row row-cards">
+<div class="col-lg-8">
+  <div class="card"><div class="card-body p-0"><div class="accordion accordion-flush" id="faq">
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">The tubes don't light at all</button></h2>
+      <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">
+        <ol class="mb-0">
+          <li>Measure between the HV 170V and GND terminals on the NTDB4: you should see the voltage you set (e.g. 170V).</li>
+          <li>No HV: check that the NCH6300HV has 12V on VIN, that its SHDN goes to the SHDN terminal of the NTDB4, that ESP32 GPIO1 goes to header pin ON/OFF, and that “DIY Hardware → HV switch” is GPIO1, Active high.</li>
+          <li>HV present but no light: check that resistors R1–R4 are soldered, that the cable's anode (red wire) is on the tube's anode, and that the clock isn't in its scheduled-off period.</li>
+        </ol>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Wrong digits, or only some digits light</button></h2>
+      <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p>In “Nixie Tube Settings”, choose “Customized” and redo the pin mapping: for each position the page lights, pick the digit you see on the tube. Wired as per the silkscreen, the result is Pin0–Pin9 = <b class="doc-mono">7 6 1 8 3 2 5 4 0 9</b>.</p>
+        <p class="mb-0">If only one tube is wrong, it is wired differently from the others — re-solder it in the same order.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">Hours and minutes are mirrored</button></h2>
+      <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p class="mb-0">In “DIY Hardware → 74HC595 &amp; Nixie Tubes”, switch “595 chain direction” to the other option and Save &amp; Restart. Or re-plug the Tube1–Tube4 cables in the order hour tens, hour ones, minute tens, minute ones.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">The digits are in the wrong places</button></h2>
+      <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p class="mb-0">Make sure “Nixie Tube Settings → Number of tubes” is 4 (the DIY kit firmware defaults to 6). With 6 or 8, the firmware sends data for 6 or 8 tubes and your 4 tubes show only part of it.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">The colon doesn't light or blink</button></h2>
+      <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <ul class="mb-0">
+          <li>“DIY Hardware → Colons” must be “<b>GPIO</b>”, Colon IO GPIO14, Active high. The default “On the 595 chain” does not apply to the NTDB4.</li>
+          <li>Check that the colon resistors <b>R5 and R6</b> are soldered (not fitted on the board; the colon won't light without them).</li>
+          <li>Check that ESP32 GPIO14 goes to header pin COLON.</li>
+          <li>Check the neon lamps against the socket pins: pins 1 and 2 to one lamp each, pin 3 to the other ends of both lamps. For polarised lamps such as INS-1, the glowing cathode goes to pin 3.</li>
+          <li>The colon effect (Breathe, Blink, On, Off) is chosen on the “Display” page.</li>
+        </ul>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">Occasional garbled digits or glitches</button></h2>
+      <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p>The ESP32 outputs 3.3V while the 74HC595s on the NTDB4 run at 5V, and 3.3V is right at the edge of what a 74HC595 reliably reads as high. Most boards work fine, but some setups pick up interference. Try in order:</p>
+        <ol class="mb-0">
+          <li>Use short jumper wires (about 10cm), keep them away from the HV wire, and make sure GND is connected.</li>
+          <li>Add a <b>74AHCT125</b> on the DATA, OE, STCP and SHCP lines (powered from 5V on the NTDB4's DC 5V header, its OE pins to GND): the four ESP32 lines go to its inputs, its outputs go to the NTDB4 header.</li>
+        </ol>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q7">Brightness doesn't change</button></h2>
+      <div id="q7" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p class="mb-0">Brightness is set through the 595 OE pin: check that GPIO9 goes to header pin OE and that OE is GPIO9 in “DIY Hardware”. Without a light sensor only manual brightness is available.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q8">Can't find the hotspot or open the web page</button></h2>
+      <div id="q8" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <ul class="mb-0">
+          <li>If the clock can't join its saved Wi-Fi, it opens the <span class="doc-mono">Omnixie_X_xxxxxx</span> hotspot again.</li>
+          <li>After joining the hotspot, open <span class="doc-mono">http://192.168.4.1</span>. If your phone warns that the network has no internet, choose to stay connected.</li>
+          <li>Once the clock is online, use the address shown by the setup wizard (e.g. <span class="doc-mono">http://omnixie.local</span>) or the IP from your router. Some Android phones don't support .local addresses — use the IP.</li>
+        </ul>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q9">The time is wrong after a power cut</button></h2>
+      <div id="q9" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p class="mb-0">Without an RTC module the clock relies on network time sync, so after a power cut it shows the correct time only once it is back online (network time sync requires a license). To keep time through power cuts, add an RTC module and select the right chip in “DIY Hardware”.</p>
+      </div></div></div>
+
+    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q10">Can I build a 6- or 8-tube clock?</button></h2>
+      <div id="q10" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">
+        <p>Yes, with two NTDB4 boards in series: the first board's DOUT header goes to the second board's DATA, and OE, STCP and SHCP are connected in parallel. Tube1 on the second board is the 5th tube, and so on. Then set the number of tubes to 6 or 8 in “Nixie Tube Settings”.</p>
+        <p class="mb-0 text-secondary">With 6 tubes the clock shows hours : minutes : seconds; with 8, two more digits for hundredths of a second. The colons are still driven by the COLON pin and all light together.</p>
+      </div></div></div>
+
+  </div></div></div>
+</div>
+<div class="col-lg-4">
+  <div class="card"><div class="card-header"><h3 class="card-title">Still stuck?</h3></div><div class="card-body">
+    <p>Please send us:</p>
+    <ul class="mb-0">
+      <li>a screenshot of the “System” page (including the “DIY Hardware” card);</li>
+      <li>a screenshot of the system diagram at the top of the “DIY Hardware” page;</li>
+      <li>photos of your wiring;</li>
+      <li>if possible, the boot log from the board's UART port (115200).</li>
+    </ul>
+  </div></div>
+</div>
+</div>
+</div>
+
+<div class="d-flex justify-content-between mt-4 doc-pager"><a class="btn" href="setup.html">← Web setup</a><span></span></div>
+</div></div>
+<footer class="footer footer-transparent d-print-none"><div class="container-xl"><div class="row text-center align-items-center flex-row-reverse">
+  <div class="col-lg-auto ms-lg-auto"><ul class="list-inline list-inline-dots mb-0"><li class="list-inline-item"><a href="https://omnixie.cn" target="_blank" rel="noopener" class="link-secondary">Omnixie | The Light Never Fades.</a></li><li class="list-inline-item">Firmware Omnixie_X_DIYkit</li></ul></div>
+  <div class="col-12 col-lg-auto mt-3 mt-lg-0"><ul class="list-inline list-inline-dots mb-0"><li class="list-inline-item">Copyright &copy; 2026 广州谨华电子科技有限公司</li><li class="list-inline-item">All rights reserved</li></ul></div>
+</div></div></footer>
+</div></div>
+<script src="../assets/tabler.min.js"></script>
+<script src="../assets/doc.js?v=202611231642"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>硬件连接 - NTDB4 × Omnixie X DIY 套件 - Omnixie</title>
+<meta name="description" content="用 Omnixie NTDB4 辉光管驱动板、NCH6300HV 高压模块和 ESP32-S3 开发板，配合 Omnixie_X_DIYkit 固件，组装一台完整的 4 管辉光钟。"/>
+<link rel="alternate" hreflang="zh-CN" href="../zh/wiring.html"/>
+<link rel="alternate" hreflang="en" href="../en/wiring.html"/>
+<link rel="icon" href="../assets/img/logo_small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/logo_small.png">
+<script>(function(){var t;try{t=localStorage.getItem("omxDocTheme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-bs-theme",t);})();</script>
+<link href="../assets/tabler.min.css" rel="stylesheet"/>
+<link href="../assets/doc.css?v=202611231642" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+<header class="navbar navbar-expand-md d-print-none" data-bs-theme="dark"><div class="container-xl">
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-label="菜单"><span class="navbar-toggler-icon"></span></button>
+  <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3"><a href="index.html"><img src="../assets/img/logo.svg" width="126" height="34" alt="Omnixie" class="navbar-brand-image"></a></h1>
+  <div class="navbar-nav flex-row order-md-last align-items-center">
+    <div class="nav-item d-none d-md-flex me-3"><a href="https://omnixie.cn" class="btn" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><span>Omnixie</span></a></div>
+    <div class="nav-item me-2"><a href="#" class="nav-link px-0" id="themeBtn" title="日间 / 夜间模式" aria-label="日间 / 夜间模式"><span class="doc-ico-dark"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></span><span class="doc-ico-light"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg></span></a></div>
+    <div class="nav-item dropdown"><a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Language"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M7 4c0 4.846 0 7 .5 8"/><path d="M10 8.5c0 2.286 -2 4.5 -3.5 4.5s-2.5 -1.135 -2.5 -2c0 -2 1 -3 3 -3s5 .57 5 2.857c0 1.524 -.667 2.571 -2 3.143"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg><span class="d-none d-xl-inline ps-2">简体中文</span></a>
+      <div class="dropdown-menu dropdown-menu-end">
+        <a class="dropdown-item active" href="../zh/wiring.html" data-lang="zh"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-cn" viewBox="0 0 512 512" class="icon dropdown-item-icon"> <defs> <path id="cn-star" fill="#ff0" d="M1-.3-.7.8 0-1 .6.8-1-.3z"/> </defs> <path fill="#ee1c25" d="M0 0h512v512H0z"/> <use xlink:href="#cn-star" width="30" height="20" transform="matrix(76.8 0 0 76.8 128 128)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-121 142.6 -47) scale(25.5827)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-98.1 198 -82) scale(25.6)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-74 272.4 -114) scale(25.6137)"/> <use xlink:href="#cn-star" width="30" height="20" transform="matrix(16 -19.968 19.968 16 256 230.4)"/> </svg> 简体中文</a>
+        <a class="dropdown-item" href="../en/wiring.html" data-lang="en"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-gb" viewBox="0 0 512 512" class="icon dropdown-item-icon"> <path fill="#012169" d="M0 0h512v512H0z"/> <path fill="#FFF" d="M512 0v64L322 256l190 187v69h-67L254 324 68 512H0v-68l186-187L0 74V0h62l192 188L440 0z"/> <path fill="#C8102E" d="m184 324 11 34L42 512H0v-3l184-185zm124-12 54 8 150 147v45L308 312zM512 0 320 196l-4-44L466 0h46zM0 1l193 189-59-8L0 49V1z"/> <path fill="#FFF" d="M176 0v512h160V0H176zM0 176v160h512V176H0z"/> <path fill="#C8102E" d="M0 208v96h512v-96H0zM208 0v512h96V0h-96z"/> </svg> English</a>
+      </div></div>
+  </div>
+</div></header>
+<div class="navbar-expand-md"><div class="collapse navbar-collapse" id="navbar-menu"><div class="navbar"><div class="container-xl"><ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link" href="index.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></span><span class="nav-link-title">概述</span></a></li>
+<li class="nav-item"><a class="nav-link" href="bom.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg></span><span class="nav-link-title">物料清单</span></a></li>
+<li class="nav-item active"><a class="nav-link" href="wiring.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z"/><path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z"/><path d="M3 21l2.5 -2.5"/><path d="M18.5 5.5l2.5 -2.5"/><path d="M10 11l-2 2"/><path d="M13 14l-2 2"/></svg></span><span class="nav-link-title">硬件连接</span></a></li>
+<li class="nav-item"><a class="nav-link" href="flash.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg></span><span class="nav-link-title">烧录固件</span></a></li>
+<li class="nav-item"><a class="nav-link" href="setup.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg></span><span class="nav-link-title">网页设置</span></a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 17l0 .01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/></svg></span><span class="nav-link-title">常见问题</span></a></li>
+</ul></div></div></div></div>
+<div class="page-wrapper">
+<div class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center"><div class="col">
+  <div class="page-pretitle">NTDB4 × Omnixie X DIY 套件 · 使用说明</div>
+  <h2 class="page-title">硬件连接</h2>
+</div></div></div></div>
+<div class="page-body"><div class="container-xl">
+<div class="doc">
+<div class="alert alert-danger" role="alert">
+  <h4 class="alert-title">先断电，再接线</h4>
+  <div class="text-secondary">所有焊接和接线都在断电状态下进行。NCH6300HV 的高压输出约 170V，断电后电容里还会存电，请等 1 分钟再碰高压部分。</div>
+</div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">系统连接图</h3></div><div class="card-body">
+  <div class="doc-fig"><img src="../assets/img/system.svg" alt="NTDB4 系统连接图"></div>
+  <div class="doc-fig-cap">导线颜色只是为了区分信号，实际接线用什么颜色都可以；以端子和排针上的名称为准。</div>
+  <ol class="doc-notes mt-3 mb-0">
+    <li><b>12V 电源</b>：插到 NTDB4 板上的 DC 插座，板上的拨动开关是总电源开关。也可以把套件里的面板电源插座和面板开关装在外壳上，用导线接到板上对应的焊盘。</li>
+    <li><b>NTDB4 ↔ NCH6300HV</b>：两边的接线端子颜色一一对应，同色接同色（见下面“高压模块”）。</li>
+    <li><b>NTDB4 ↔ ESP32</b>：驱动板右端的 8 针排针接开发板，NTDB4 同时给开发板供 5V（见下面“开发板”）。</li>
+    <li><b>辉光管排线</b>：每支管一条 11 芯排线，插在 Tube1~Tube4 插座上，另一头焊到辉光管的引脚上（见下面“辉光管”）。</li>
+    <li><b>冒号排线</b>：3 芯排线插在 Colon 插座上，另一头焊两个氖泡（见下面“冒号”）。</li>
+    <li><b>限流电阻 R1~R6</b>：R1~R4 是 4 支辉光管的阳极电阻，焊在每个 Tube 插座左边，阻值按所用辉光管选；R5、R6 是冒号两个氖泡的限流电阻，焊在 Colon 插座左边。板上都默认不焊，<b>必须自己焊上</b>。</li>
+  </ol>
+</div></div>
+
+<div class="card" id="hv"><div class="card-header"><h3 class="card-title">高压模块：NTDB4 ↔ NCH6300HV</h3></div><div class="card-body">
+  <p>NTDB4 左边有两组按压式接线端子：上面 2 位的 <b>HV 170V / GND</b> 是高压输入，下面 3 位的 <b>GND / SHDN / 12V</b> 是给高压模块的电源输出。NCH6300HV 的端子颜色和它们完全对应，<b>同色接同色</b>即可：</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered">
+    <thead><tr><th>NTDB4 端子</th><th>NCH6300HV 端子</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><span class="doc-chip chip-grey"></span>3 位端子 · GND</td><td><span class="doc-chip chip-grey"></span>输入端子 · GND</td><td>地</td></tr>
+      <tr><td><span class="doc-chip chip-white"></span>3 位端子 · SHDN</td><td><span class="doc-chip chip-white"></span>输入端子 · SHDN</td><td>高压开关：由开发板的 GPIO1 经排针 ON/OFF 控制，高电平打开高压</td></tr>
+      <tr><td><span class="doc-chip chip-orange"></span>3 位端子 · 12V</td><td><span class="doc-chip chip-orange"></span>输入端子 · VIN</td><td>12V 电源</td></tr>
+      <tr><td><span class="doc-chip chip-orange"></span>2 位端子 · HV 170V</td><td><span class="doc-chip chip-orange"></span>输出端子 · HV</td><td>高压输出（约 170V）</td></tr>
+      <tr><td><span class="doc-chip chip-grey"></span>2 位端子 · GND</td><td><span class="doc-chip chip-grey"></span>输出端子 · GND</td><td>高压地</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="mb-0">
+    <li><b>接线方法</b>：用小一字螺丝刀按下端子的按压口（方形口），把剥好的导线插进圆孔，松开螺丝刀即可。</li>
+    <li><b>先调高压</b>：第一次通电前先不要插辉光管排线。通电后，在 NTDB4 的 HV 170V 和 GND 之间用万用表测电压，旋 NCH6300HV 上的电位器调到辉光管需要的电压（逆时针升高、顺时针降低，常用 170V）。高压要等开发板烧好固件、打开高压开关以后才有输出。</li>
+  </ul>
+</div></div>
+
+<div class="card" id="esp32"><div class="card-header"><h3 class="card-title">开发板：NTDB4 ↔ ESP32-S3</h3></div><div class="card-body">
+  <p>NTDB4 右端是一排 8 针排针（板子背面有丝印），用 8 根母对母杜邦线接到开发板。右边一列是固件的默认引脚，按这个接法烧好固件后基本不用改设置：</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered">
+    <thead><tr><th>NTDB4 排针</th><th>ESP32 引脚</th><th>作用</th><th>“DIY 硬件设置”里的名称</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-mono fw-bold">GND</td><td class="doc-mono">G（任意一个 GND）</td><td>地</td><td>—</td></tr>
+      <tr><td class="doc-mono fw-bold">DC5V</td><td class="doc-mono">5V</td><td>NTDB4 给开发板供电（板上降压芯片，最大 3A）</td><td>—</td></tr>
+      <tr><td class="doc-mono fw-bold">DATA</td><td class="doc-mono">GPIO10</td><td>595 数据</td><td>DATA（DS）</td></tr>
+      <tr><td class="doc-mono fw-bold">OE</td><td class="doc-mono">GPIO9</td><td>595 输出使能，用 PWM 调辉光管亮度</td><td>OE（调亮度）</td></tr>
+      <tr><td class="doc-mono fw-bold">STCP</td><td class="doc-mono">GPIO11</td><td>595 锁存</td><td>LATCH（STCP）</td></tr>
+      <tr><td class="doc-mono fw-bold">SHCP</td><td class="doc-mono">GPIO12</td><td>595 时钟</td><td>CLOCK（SHCP）</td></tr>
+      <tr><td class="doc-mono fw-bold">COLON</td><td class="doc-mono">GPIO14</td><td>冒号（高电平点亮）</td><td>冒号 IO</td></tr>
+      <tr><td class="doc-mono fw-bold">ON/OFF</td><td class="doc-mono">GPIO1</td><td>高压开关，接到 NCH6300HV 的 SHDN</td><td>高压开关</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="mb-0">
+    <li><b>供电</b>：开发板由 NTDB4 的 DC5V 供电，不用另外插 USB。烧录或看日志时同时插着 USB 也没关系：开发板的 USB 口和 5V 引脚之间有二极管隔开（不要短接开发板上的“IN-OUT”焊盘）。</li>
+    <li><b>想用别的引脚</b>：可以，接好后在网页的“DIY 硬件设置”里改成对应的 GPIO 即可。页面会检查引脚有没有冲突、能不能用。</li>
+    <li><b>电平</b>：ESP32 输出 3.3V，NTDB4 上的 74HC595 用 5V 供电。一般能正常工作，杜邦线尽量短；如果显示偶尔乱码，见“常见问题”里的电平转换方法。</li>
+  </ul>
+</div></div>
+
+<div class="card" id="tubes"><div class="card-header"><h3 class="card-title">辉光管</h3></div><div class="card-body">
+  <h4>位置</h4>
+  <p>驱动板下边从左到右依次是 <b>Tube1、Tube2、Colon（冒号）、Tube3、Tube4</b> 五个插座（以板上丝印为准）。按固件的默认设置，它们对应：</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered w-auto">
+    <thead><tr><th>插座</th><th>显示</th><th>阳极电阻</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-mono fw-bold">Tube1</td><td>时 · 十位（最左边）</td><td>R1</td></tr>
+      <tr><td class="doc-mono fw-bold">Tube2</td><td>时 · 个位</td><td>R2</td></tr>
+      <tr><td class="doc-mono fw-bold">Colon</td><td>冒号</td><td>R5、R6（自己焊）</td></tr>
+      <tr><td class="doc-mono fw-bold">Tube3</td><td>分 · 十位</td><td>R3</td></tr>
+      <tr><td class="doc-mono fw-bold">Tube4</td><td>分 · 个位（最右边）</td><td>R4</td></tr>
+    </tbody>
+  </table></div>
+  <p class="text-secondary">如果装好后时和分左右颠倒（例如 12:34 显示成 43:21），不用重新接线，在网页“DIY 硬件设置”里把“595 链的方向”改成另一个选项即可。</p>
+
+  <h4 class="mt-4">阳极电阻</h4>
+  <p>每个 Tube 插座左边有一个直插电阻的位置（R1~R4，板上默认不焊），按所用辉光管的资料选阻值焊上。电阻一端接高压，经插座的阳极脚接到辉光管的阳极。</p>
+
+  <h4 class="mt-4">排线</h4>
+  <p>每条管子排线 11 芯：1 根阳极 + 10 根阴极（数字 0~9）。插头插在 Tube 插座上，另一头焊到辉光管的引脚上，管子的引脚定义请看管子的资料。插座每个位置对应的数字印在板子<b>背面</b>每个插座旁边；从<b>正面</b>看插座时，左右是反过来的，如下图：</p>
+  <div class="row g-4 align-items-center">
+    <div class="col-auto">
+      <div class="doc-legend"><span>&nbsp;</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="a">A</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div>
+      <div class="doc-fig-cap">从正面看 Tube 插座：A 是阳极，空格不接<br>（背面丝印是上排 5 4 3 2 1 空、下排 0 9 8 7 6 A）</div>
+    </div>
+    <div class="col">
+      <div class="table-responsive"><table class="table table-sm table-bordered mb-0 text-center doc-mono">
+        <thead><tr><th class="text-start">丝印序号</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td class="fw-bold">A</td></tr></thead>
+        <tbody><tr><th class="text-start">接辉光管的</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td class="fw-bold">阳极</td></tr></tbody>
+      </table></div>
+      <div class="doc-fig-cap">丝印上的数字就是这个位置要接的辉光管阴极数字，A 接辉光管的阳极。</div>
+    </div>
+  </div>
+  <ul class="mt-3 mb-0">
+    <li><b>按丝印焊</b>：每根阴极线焊到辉光管对应数字的阴极上，红色线（阳极）焊到辉光管的阳极。4 支管都按同样的方法焊。</li>
+    <li><b>顺序焊乱了也不要紧</b>：固件的“辉光管设置 → 引脚映射”会逐个点亮每一位，你选看到的是哪个数字就行（见“网页设置”）。只要 4 支管的焊法一样，设置一次就全部正确。</li>
+    <li>按上面的丝印焊好时，引脚映射的结果是：Pin0~Pin9 依次为 <b class="doc-mono">7 6 1 8 3 2 5 4 0 9</b>。</li>
+  </ul>
+</div></div>
+
+<div class="card" id="colon"><div class="card-header"><h3 class="card-title">冒号</h3></div><div class="card-body">
+  <p>冒号插座是 3 针（1.25mm 间距）。两个氖泡分别做冒号的上点和下点，各需要一个限流电阻：焊在 Colon 插座左边的 <b>R5、R6</b> 位置（板上默认不焊，<b>不焊冒号不亮</b>）。原理图参考值 100kΩ，也可以按氖泡的资料选择。</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered w-auto">
+    <thead><tr><th>插座引脚</th><th>接</th><th>板上电路</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-mono fw-bold">1</td><td>上点氖泡的一个电极</td><td>经 R5 接高压</td></tr>
+      <tr><td class="doc-mono fw-bold">2</td><td>下点氖泡的一个电极</td><td>经 R6 接高压</td></tr>
+      <tr><td class="doc-mono fw-bold">3</td><td>两个氖泡的另一个电极（连在一起）</td><td>接 A42 三极管，由排针 COLON 控制</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="mb-0">
+    <li>请按插座引脚接，不要只看线的颜色。</li>
+    <li>NE-2 这类氖泡两个电极不分正负；INS-1 这类有方向的，发光的阴极接 3 脚。</li>
+    <li>两个点由同一个 COLON 信号控制，一起亮灭（固件的“冒号由 1 个 GPIO 控制”）。冒号亮度会自动跟着辉光管的亮度走。</li>
+  </ul>
+</div></div>
+
+<div class="card" id="options"><div class="card-header"><h3 class="card-title">可选模块</h3></div><div class="card-body">
+  <p>下面是固件的默认引脚。模块的 5V 可以从 NTDB4 板上的 <b>DC 5V</b> 排针（2×6，一排 5V、一排 GND）取，3.3V 从开发板的 3V3 引脚取。没接的模块在“DIY 硬件设置”里选“不接”或“无”。</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered">
+    <thead><tr><th>模块</th><th>供电</th><th>信号 → ESP32</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="fw-medium">RTC 时钟模块</td><td>3V3（DS1307 用 5V）</td><td class="doc-mono">SDA → GPIO6，SCL → GPIO7，1Hz → GPIO15</td><td>在网页里选芯片型号和断电记忆方式（法拉电容 / 可充电电池 / 一次性电池）。DS1307 用 5V 时，模块上的 I2C 上拉电阻要接 3V3。</td></tr>
+      <tr><td class="fw-medium">亮度传感器</td><td>3V3</td><td class="doc-mono">ADC → GPIO2</td><td>光敏元件接在 3V3 和 GPIO2 之间，GPIO2 再经 100kΩ 接地。只能用 GPIO1~10。</td></tr>
+      <tr><td class="fw-medium">红外接收头</td><td>3V3</td><td class="doc-mono">OUT → GPIO13</td><td></td></tr>
+      <tr><td class="fw-medium">语音模块 YX6100</td><td>5V</td><td class="doc-mono">GPIO41 → 模块 RX，GPIO42 ← 模块 TX</td><td>喇叭接模块的 SPK。</td></tr>
+      <tr><td class="fw-medium">RGB 灯带</td><td>5V</td><td class="doc-mono">DIN → GPIO18</td><td>在网页里填灯珠数量（4~32）。</td></tr>
+      <tr><td class="fw-medium">状态灯</td><td>—</td><td class="doc-mono">红 → GPIO16，绿 → GPIO17</td><td>LED 串电阻后接 GND。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mb-0 text-secondary">固件装好后，时钟网页“DIY 硬件设置”页面顶部的系统连接图会按你的设置画出所有模块的接法，可以对照检查。</p>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">通电前检查</h3></div><div class="card-body">
+  <ol class="mb-0">
+    <li>12V 适配器是内正外负；NCH6300HV 的 VIN 和 GND 没有接反（模块没有反接保护）。</li>
+    <li>高压线（HV 170V）没有碰到其他线或金属外壳。</li>
+    <li>开发板的 5V 接 DC5V、GND 接 GND，没有接到 3V3。</li>
+    <li>第一次通电先不插辉光管排线，烧好固件、调好高压后再断电插上。</li>
+  </ol>
+</div></div>
+</div>
+
+<div class="d-flex justify-content-between mt-4 doc-pager"><a class="btn" href="bom.html">← 物料清单</a><a class="btn btn-primary" href="flash.html">烧录固件 →</a></div>
+</div></div>
+<footer class="footer footer-transparent d-print-none"><div class="container-xl"><div class="row text-center align-items-center flex-row-reverse">
+  <div class="col-lg-auto ms-lg-auto"><ul class="list-inline list-inline-dots mb-0"><li class="list-inline-item"><a href="https://omnixie.cn" target="_blank" rel="noopener" class="link-secondary">Omnixie | The Light Never Fades.</a></li><li class="list-inline-item">固件 Omnixie_X_DIYkit</li></ul></div>
+  <div class="col-12 col-lg-auto mt-3 mt-lg-0"><ul class="list-inline list-inline-dots mb-0"><li class="list-inline-item">Copyright &copy; 2026 广州谨华电子科技有限公司</li><li class="list-inline-item">保留所有权利</li></ul></div>
+</div></div></footer>
+</div></div>
+<script src="../assets/tabler.min.js"></script>
+<script src="../assets/doc.js?v=202611231642"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Wiring - NTDB4 × Omnixie X DIY Kit - Omnixie</title>
+<meta name="description" content="Build a complete 4-tube nixie clock with the Omnixie NTDB4 nixie tube driver board, the NCH6300HV HV module and an ESP32-S3 board running the Omnixie_X_DIYkit firmware."/>
+<link rel="alternate" hreflang="zh-CN" href="../zh/wiring.html"/>
+<link rel="alternate" hreflang="en" href="../en/wiring.html"/>
+<link rel="icon" href="../assets/img/logo_small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/logo_small.png">
+<script>(function(){var t;try{t=localStorage.getItem("omxDocTheme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-bs-theme",t);})();</script>
+<link href="../assets/tabler.min.css" rel="stylesheet"/>
+<link href="../assets/doc.css?v=202611231642" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+<header class="navbar navbar-expand-md d-print-none" data-bs-theme="dark"><div class="container-xl">
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+  <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3"><a href="index.html"><img src="../assets/img/logo.svg" width="126" height="34" alt="Omnixie" class="navbar-brand-image"></a></h1>
+  <div class="navbar-nav flex-row order-md-last align-items-center">
+    <div class="nav-item d-none d-md-flex me-3"><a href="https://omnixie.cn" class="btn" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><span>Omnixie</span></a></div>
+    <div class="nav-item me-2"><a href="#" class="nav-link px-0" id="themeBtn" title="Light / dark mode" aria-label="Light / dark mode"><span class="doc-ico-dark"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></span><span class="doc-ico-light"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg></span></a></div>
+    <div class="nav-item dropdown"><a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Language"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M7 4c0 4.846 0 7 .5 8"/><path d="M10 8.5c0 2.286 -2 4.5 -3.5 4.5s-2.5 -1.135 -2.5 -2c0 -2 1 -3 3 -3s5 .57 5 2.857c0 1.524 -.667 2.571 -2 3.143"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg><span class="d-none d-xl-inline ps-2">English</span></a>
+      <div class="dropdown-menu dropdown-menu-end">
+        <a class="dropdown-item" href="../zh/wiring.html" data-lang="zh"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-cn" viewBox="0 0 512 512" class="icon dropdown-item-icon"> <defs> <path id="cn-star" fill="#ff0" d="M1-.3-.7.8 0-1 .6.8-1-.3z"/> </defs> <path fill="#ee1c25" d="M0 0h512v512H0z"/> <use xlink:href="#cn-star" width="30" height="20" transform="matrix(76.8 0 0 76.8 128 128)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-121 142.6 -47) scale(25.5827)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-98.1 198 -82) scale(25.6)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-74 272.4 -114) scale(25.6137)"/> <use xlink:href="#cn-star" width="30" height="20" transform="matrix(16 -19.968 19.968 16 256 230.4)"/> </svg> 简体中文</a>
+        <a class="dropdown-item active" href="../en/wiring.html" data-lang="en"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-gb" viewBox="0 0 512 512" class="icon dropdown-item-icon"> <path fill="#012169" d="M0 0h512v512H0z"/> <path fill="#FFF" d="M512 0v64L322 256l190 187v69h-67L254 324 68 512H0v-68l186-187L0 74V0h62l192 188L440 0z"/> <path fill="#C8102E" d="m184 324 11 34L42 512H0v-3l184-185zm124-12 54 8 150 147v45L308 312zM512 0 320 196l-4-44L466 0h46zM0 1l193 189-59-8L0 49V1z"/> <path fill="#FFF" d="M176 0v512h160V0H176zM0 176v160h512V176H0z"/> <path fill="#C8102E" d="M0 208v96h512v-96H0zM208 0v512h96V0h-96z"/> </svg> English</a>
+      </div></div>
+  </div>
+</div></header>
+<div class="navbar-expand-md"><div class="collapse navbar-collapse" id="navbar-menu"><div class="navbar"><div class="container-xl"><ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link" href="index.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></span><span class="nav-link-title">Overview</span></a></li>
+<li class="nav-item"><a class="nav-link" href="bom.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg></span><span class="nav-link-title">Parts</span></a></li>
+<li class="nav-item active"><a class="nav-link" href="wiring.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z"/><path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z"/><path d="M3 21l2.5 -2.5"/><path d="M18.5 5.5l2.5 -2.5"/><path d="M10 11l-2 2"/><path d="M13 14l-2 2"/></svg></span><span class="nav-link-title">Wiring</span></a></li>
+<li class="nav-item"><a class="nav-link" href="flash.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg></span><span class="nav-link-title">Flashing</span></a></li>
+<li class="nav-item"><a class="nav-link" href="setup.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg></span><span class="nav-link-title">Web setup</span></a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 17l0 .01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/></svg></span><span class="nav-link-title">FAQ</span></a></li>
+</ul></div></div></div></div>
+<div class="page-wrapper">
+<div class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center"><div class="col">
+  <div class="page-pretitle">NTDB4 × Omnixie X DIY Kit · User guide</div>
+  <h2 class="page-title">Wiring</h2>
+</div></div></div></div>
+<div class="page-body"><div class="container-xl">
+<div class="doc">
+<div class="alert alert-danger" role="alert">
+  <h4 class="alert-title">Power off before wiring</h4>
+  <div class="text-secondary">Do all soldering and wiring with the power off. The NCH6300HV outputs about 170V and its capacitors stay charged after power-off — wait one minute before touching the high-voltage parts.</div>
+</div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">System diagram</h3></div><div class="card-body">
+  <div class="doc-fig"><img src="../assets/img/system_en.svg" alt="NTDB4 system wiring diagram"></div>
+  <div class="doc-fig-cap">Wire colours only tell the signals apart — use any colour you like. Follow the names on the terminals and headers.</div>
+  <ol class="doc-notes mt-3 mb-0">
+    <li><b>12V power</b>: plug into the DC socket on the NTDB4; the slide switch on the board is the main power switch. You can also mount the kit's panel socket and panel switch on your enclosure and wire them to the matching pads on the board.</li>
+    <li><b>NTDB4 ↔ NCH6300HV</b>: the terminals on both sides match colour for colour — connect same colour to same colour (see “HV module” below).</li>
+    <li><b>NTDB4 ↔ ESP32</b>: the 8-pin header at the right end of the driver board goes to the ESP32 board, and the NTDB4 also powers the board with 5V (see “ESP32 board” below).</li>
+    <li><b>Tube cables</b>: one 11-conductor cable per tube, plugged into Tube1–Tube4; solder the other end to the tube pins (see “Nixie tubes” below).</li>
+    <li><b>Colon cable</b>: the 3-conductor cable plugs into the Colon socket; solder the two neon lamps to the other end (see “Colon” below).</li>
+    <li><b>Resistors R1–R6</b>: R1–R4 are the anode resistors of the 4 tubes, left of each Tube socket — choose the value for your tubes. R5 and R6 are the current-limiting resistors of the two colon neon lamps, left of the Colon socket. None are fitted on the board — <b>you must solder them yourself</b>.</li>
+  </ol>
+</div></div>
+
+<div class="card" id="hv"><div class="card-header"><h3 class="card-title">HV module: NTDB4 ↔ NCH6300HV</h3></div><div class="card-body">
+  <p>On the left of the NTDB4 there are two push-in terminal blocks: the upper 2-way <b>HV 170V / GND</b> is the high-voltage input, the lower 3-way <b>GND / SHDN / 12V</b> powers the HV module. The NCH6300HV terminals use the same colours — just <b>connect same colour to same colour</b>:</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered">
+    <thead><tr><th>NTDB4 terminal</th><th>NCH6300HV terminal</th><th>Function</th></tr></thead>
+    <tbody>
+      <tr><td><span class="doc-chip chip-grey"></span>3-way · GND</td><td><span class="doc-chip chip-grey"></span>Input · GND</td><td>Ground</td></tr>
+      <tr><td><span class="doc-chip chip-white"></span>3-way · SHDN</td><td><span class="doc-chip chip-white"></span>Input · SHDN</td><td>HV switch: controlled by ESP32 GPIO1 through header pin ON/OFF; high turns the HV on</td></tr>
+      <tr><td><span class="doc-chip chip-orange"></span>3-way · 12V</td><td><span class="doc-chip chip-orange"></span>Input · VIN</td><td>12V supply</td></tr>
+      <tr><td><span class="doc-chip chip-orange"></span>2-way · HV 170V</td><td><span class="doc-chip chip-orange"></span>Output · HV</td><td>High voltage (about 170V)</td></tr>
+      <tr><td><span class="doc-chip chip-grey"></span>2-way · GND</td><td><span class="doc-chip chip-grey"></span>Output · GND</td><td>HV ground</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="mb-0">
+    <li><b>How to connect</b>: press the square release with a small flat screwdriver, insert the stripped wire into the round hole, then release.</li>
+    <li><b>Set the HV first</b>: leave the tube cables unplugged the first time. With power on, measure between HV 170V and GND on the NTDB4 and turn the potentiometer on the NCH6300HV to the voltage your tubes need (counter-clockwise raises it, clockwise lowers it; 170V is typical). There is HV only after the firmware is flashed and has switched the HV on.</li>
+  </ul>
+</div></div>
+
+<div class="card" id="esp32"><div class="card-header"><h3 class="card-title">ESP32 board: NTDB4 ↔ ESP32-S3</h3></div><div class="card-body">
+  <p>At the right end of the NTDB4 is an 8-pin header (labelled on the back of the board). Connect it to the ESP32 board with 8 female–female jumper wires. The right-hand columns are the firmware defaults, so with this wiring you hardly need to change any settings:</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered">
+    <thead><tr><th>NTDB4 header</th><th>ESP32 pin</th><th>Function</th><th>Name in “DIY Hardware”</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-mono fw-bold">GND</td><td class="doc-mono">G (any GND)</td><td>Ground</td><td>—</td></tr>
+      <tr><td class="doc-mono fw-bold">DC5V</td><td class="doc-mono">5V</td><td>NTDB4 powers the board (on-board regulator, up to 3A)</td><td>—</td></tr>
+      <tr><td class="doc-mono fw-bold">DATA</td><td class="doc-mono">GPIO10</td><td>595 data</td><td>DATA (DS)</td></tr>
+      <tr><td class="doc-mono fw-bold">OE</td><td class="doc-mono">GPIO9</td><td>595 output enable; PWM sets tube brightness</td><td>OE (brightness)</td></tr>
+      <tr><td class="doc-mono fw-bold">STCP</td><td class="doc-mono">GPIO11</td><td>595 latch</td><td>LATCH (STCP)</td></tr>
+      <tr><td class="doc-mono fw-bold">SHCP</td><td class="doc-mono">GPIO12</td><td>595 clock</td><td>CLOCK (SHCP)</td></tr>
+      <tr><td class="doc-mono fw-bold">COLON</td><td class="doc-mono">GPIO14</td><td>Colon (active high)</td><td>Colon IO</td></tr>
+      <tr><td class="doc-mono fw-bold">ON/OFF</td><td class="doc-mono">GPIO1</td><td>HV switch, goes to SHDN on the NCH6300HV</td><td>HV switch</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="mb-0">
+    <li><b>Power</b>: the board runs from the NTDB4's DC5V, no USB needed. Plugging in USB at the same time for flashing or logs is fine: the board has diodes between its USB ports and the 5V pin (do not bridge the “IN-OUT” pad on the board).</li>
+    <li><b>Other pins</b>: you can use other GPIOs — just set them in “DIY Hardware” on the clock's web page. The page checks for conflicts and unusable pins.</li>
+    <li><b>Logic levels</b>: the ESP32 outputs 3.3V while the 74HC595s on the NTDB4 run at 5V. This normally works; keep the jumper wires short. If digits occasionally get garbled, see the level-shifter fix in the FAQ.</li>
+  </ul>
+</div></div>
+
+<div class="card" id="tubes"><div class="card-header"><h3 class="card-title">Nixie tubes</h3></div><div class="card-body">
+  <h4>Positions</h4>
+  <p>Along the bottom edge of the board, from left to right: <b>Tube1, Tube2, Colon, Tube3, Tube4</b> (as printed on the board). With the firmware defaults they show:</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered w-auto">
+    <thead><tr><th>Socket</th><th>Shows</th><th>Resistor</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-mono fw-bold">Tube1</td><td>Hour tens (leftmost)</td><td>R1</td></tr>
+      <tr><td class="doc-mono fw-bold">Tube2</td><td>Hour ones</td><td>R2</td></tr>
+      <tr><td class="doc-mono fw-bold">Colon</td><td>Colon</td><td>R5, R6 (solder yourself)</td></tr>
+      <tr><td class="doc-mono fw-bold">Tube3</td><td>Minute tens</td><td>R3</td></tr>
+      <tr><td class="doc-mono fw-bold">Tube4</td><td>Minute ones (rightmost)</td><td>R4</td></tr>
+    </tbody>
+  </table></div>
+  <p class="text-secondary">If hours and minutes come out mirrored (e.g. 12:34 shows as 43:21), there is no need to rewire: switch “595 chain direction” in “DIY Hardware” to the other option.</p>
+
+  <h4 class="mt-4">Anode resistors</h4>
+  <p>Left of each Tube socket is a footprint for a through-hole resistor (R1–R4, not fitted). Solder a value that suits your tubes. One end of the resistor is on the high voltage; the other goes through the socket's anode pin to the tube's anode.</p>
+
+  <h4 class="mt-4">Cables</h4>
+  <p>Each tube cable has 11 conductors: 1 anode + 10 cathodes (digits 0–9). Plug it into the Tube socket and solder the other end to the tube pins — see the tube's datasheet for its pinout. The digit for each socket position is printed on the <b>back</b> of the board next to each socket; seen from the <b>front</b> it is mirrored left to right, as shown here:</p>
+  <div class="row g-4 align-items-center">
+    <div class="col-auto">
+      <div class="doc-legend"><span>&nbsp;</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="a">A</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div>
+      <div class="doc-fig-cap">Tube socket seen from the front: A is the anode, the blank position is unused<br>(the silkscreen on the back reads 5 4 3 2 1 blank / 0 9 8 7 6 A)</div>
+    </div>
+    <div class="col">
+      <div class="table-responsive"><table class="table table-sm table-bordered mb-0 text-center doc-mono">
+        <thead><tr><th class="text-start">Silkscreen</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td class="fw-bold">A</td></tr></thead>
+        <tbody><tr><th class="text-start">Tube pin</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td class="fw-bold">Anode</td></tr></tbody>
+      </table></div>
+      <div class="doc-fig-cap">The number printed at a position is the tube cathode digit to connect there; A goes to the tube's anode.</div>
+    </div>
+  </div>
+  <ul class="mt-3 mb-0">
+    <li><b>Follow the silkscreen</b>: solder each cathode wire to the matching digit cathode of the tube and the red wire (anode) to the tube's anode. Wire all 4 tubes the same way.</li>
+    <li><b>Mixed up the order? No problem</b>: the firmware's “Nixie Tube Settings → Pin mapping” lights each position in turn and you pick the digit you see (see “Web setup”). As long as all 4 tubes are wired the same way, one setup fixes them all.</li>
+    <li>Wired as per the silkscreen, the pin mapping is: Pin0–Pin9 = <b class="doc-mono">7 6 1 8 3 2 5 4 0 9</b>.</li>
+  </ul>
+</div></div>
+
+<div class="card" id="colon"><div class="card-header"><h3 class="card-title">Colon</h3></div><div class="card-body">
+  <p>The colon socket has 3 pins (1.25mm pitch). Two neon lamps make the upper and lower dots, and each needs a current-limiting resistor: solder them at <b>R5 and R6</b>, left of the Colon socket (not fitted — <b>without them the colon will not light</b>). The schematic value is 100kΩ; you can also follow your lamp's datasheet.</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered w-auto">
+    <thead><tr><th>Socket pin</th><th>Connect to</th><th>On the board</th></tr></thead>
+    <tbody>
+      <tr><td class="doc-mono fw-bold">1</td><td>One electrode of the upper neon lamp</td><td>To HV through R5</td></tr>
+      <tr><td class="doc-mono fw-bold">2</td><td>One electrode of the lower neon lamp</td><td>To HV through R6</td></tr>
+      <tr><td class="doc-mono fw-bold">3</td><td>The other electrodes of both lamps (joined)</td><td>A42 transistor, controlled by header pin COLON</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="mb-0">
+    <li>Connect by socket pin, not by wire colour.</li>
+    <li>NE-2 type lamps are not polarised; for polarised types such as INS-1, the glowing cathode goes to pin 3.</li>
+    <li>Both dots are driven by the same COLON signal and light together (the firmware's “colon on one GPIO” mode). The colon brightness follows the tube brightness automatically.</li>
+  </ul>
+</div></div>
+
+<div class="card" id="options"><div class="card-header"><h3 class="card-title">Optional modules</h3></div><div class="card-body">
+  <p>These are the firmware's default pins. Take 5V for the modules from the <b>DC 5V</b> header on the NTDB4 (2×6, one row 5V, one row GND) and 3.3V from the ESP32's 3V3 pin. Set any module you don't connect to “Not connected” or “No RTC module” in “DIY Hardware”.</p>
+  <div class="table-responsive"><table class="table table-vcenter table-bordered">
+    <thead><tr><th>Module</th><th>Supply</th><th>Signal → ESP32</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="fw-medium">RTC module</td><td>3V3 (DS1307: 5V)</td><td class="doc-mono">SDA → GPIO6, SCL → GPIO7, 1Hz → GPIO15</td><td>Choose the chip and backup power type (supercapacitor / rechargeable cell / primary battery) on the web page. When a DS1307 runs at 5V, its I2C pull-ups must go to 3V3.</td></tr>
+      <tr><td class="fw-medium">Light sensor</td><td>3V3</td><td class="doc-mono">ADC → GPIO2</td><td>Photoresistor between 3V3 and GPIO2, plus 100kΩ from GPIO2 to GND. Only GPIO1–10 can be used.</td></tr>
+      <tr><td class="fw-medium">IR receiver</td><td>3V3</td><td class="doc-mono">OUT → GPIO13</td><td></td></tr>
+      <tr><td class="fw-medium">YX6100 voice module</td><td>5V</td><td class="doc-mono">GPIO41 → module RX, GPIO42 ← module TX</td><td>Speaker on the module's SPK.</td></tr>
+      <tr><td class="fw-medium">RGB LED strip</td><td>5V</td><td class="doc-mono">DIN → GPIO18</td><td>Enter the LED count (4–32) on the web page.</td></tr>
+      <tr><td class="fw-medium">Status LEDs</td><td>—</td><td class="doc-mono">Red → GPIO16, green → GPIO17</td><td>Each LED with a series resistor to GND.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mb-0 text-secondary">Once the firmware is installed, the system diagram at the top of the clock's “DIY Hardware” page shows how every module is wired with your settings.</p>
+</div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">Before powering on</h3></div><div class="card-body">
+  <ol class="mb-0">
+    <li>The 12V adapter is centre positive, and VIN/GND on the NCH6300HV are not swapped (the module has no reverse-polarity protection).</li>
+    <li>The HV 170V wire does not touch other wires or a metal enclosure.</li>
+    <li>The ESP32's 5V pin goes to DC5V and GND to GND — not to 3V3.</li>
+    <li>Leave the tube cables unplugged for the first power-up; plug them in (power off) after flashing and setting the HV.</li>
+  </ol>
+</div></div>
+</div>
+
+<div class="d-flex justify-content-between mt-4 doc-pager"><a class="btn" href="bom.html">← Parts</a><a class="btn btn-primary" href="flash.html">Flashing →</a></div>
+</div></div>
+<footer class="footer footer-transparent d-print-none"><div class="container-xl"><div class="row text-center align-items-center flex-row-reverse">
+  <div class="col-lg-auto ms-lg-auto"><ul class="list-inline list-inline-dots mb-0"><li class="list-inline-item"><a href="https://omnixie.cn" target="_blank" rel="noopener" class="link-secondary">Omnixie | The Light Never Fades.</a></li><li class="list-inline-item">Firmware Omnixie_X_DIYkit</li></ul></div>
+  <div class="col-12 col-lg-auto mt-3 mt-lg-0"><ul class="list-inline list-inline-dots mb-0"><li class="list-inline-item">Copyright &copy; 2026 广州谨华电子科技有限公司</li><li class="list-inline-item">All rights reserved</li></ul></div>
+</div></div></footer>
+</div></div>
+<script src="../assets/tabler.min.js"></script>
+<script src="../assets/doc.js?v=202611231642"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>物料清单 - NTDB4 × Omnixie X DIY 套件 - Omnixie</title>
+<meta name="description" content="用 Omnixie NTDB4 辉光管驱动板、NCH6300HV 高压模块和 ESP32-S3 开发板，配合 Omnixie_X_DIYkit 固件，组装一台完整的 4 管辉光钟。"/>
+<link rel="alternate" hreflang="zh-CN" href="../zh/bom.html"/>
+<link rel="alternate" hreflang="en" href="../en/bom.html"/>
+<link rel="icon" href="../assets/img/logo_small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/logo_small.png">
+<script>(function(){var t;try{t=localStorage.getItem("omxDocTheme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-bs-theme",t);})();</script>
+<link href="../assets/tabler.min.css" rel="stylesheet"/>
+<link href="../assets/doc.css?v=202611231642" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+<header class="navbar navbar-expand-md d-print-none" data-bs-theme="dark"><div class="container-xl">
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-label="菜单"><span class="navbar-toggler-icon"></span></button>
+  <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3"><a href="index.html"><img src="../assets/img/logo.svg" width="126" height="34" alt="Omnixie" class="navbar-brand-image"></a></h1>
+  <div class="navbar-nav flex-row order-md-last align-items-center">
+    <div class="nav-item d-none d-md-flex me-3"><a href="https://omnixie.cn" class="btn" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg><span>Omnixie</span></a></div>
+    <div class="nav-item me-2"><a href="#" class="nav-link px-0" id="themeBtn" title="日间 / 夜间模式" aria-label="日间 / 夜间模式"><span class="doc-ico-dark"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></span><span class="doc-ico-light"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg></span></a></div>
+    <div class="nav-item dropdown"><a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Language"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M7 4c0 4.846 0 7 .5 8"/><path d="M10 8.5c0 2.286 -2 4.5 -3.5 4.5s-2.5 -1.135 -2.5 -2c0 -2 1 -3 3 -3s5 .57 5 2.857c0 1.524 -.667 2.571 -2 3.143"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg><span class="d-none d-xl-inline ps-2">简体中文</span></a>
+      <div class="dropdown-menu dropdown-menu-end">
+        <a class="dropdown-item active" href="../zh/bom.html" data-lang="zh"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-cn" viewBox="0 0 512 512" class="icon dropdown-item-icon"> <defs> <path id="cn-star" fill="#ff0" d="M1-.3-.7.8 0-1 .6.8-1-.3z"/> </defs> <path fill="#ee1c25" d="M0 0h512v512H0z"/> <use xlink:href="#cn-star" width="30" height="20" transform="matrix(76.8 0 0 76.8 128 128)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-121 142.6 -47) scale(25.5827)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-98.1 198 -82) scale(25.6)"/> <use xlink:href="#cn-star" width="30" height="20" transform="rotate(-74 272.4 -114) scale(25.6137)"/> <use xlink:href="#cn-star" width="30" height="20" transform="matrix(16 -19.968 19.968 16 256 230.4)"/> </svg> 简体中文</a>
+        <a class="dropdown-item" href="../en/bom.html" data-lang="en"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-gb" viewBox="0 0 512 512" class="icon dropdown-item-icon"> <path fill="#012169" d="M0 0h512v512H0z"/> <path fill="#FFF" d="M512 0v64L322 256l190 187v69h-67L254 324 68 512H0v-68l186-187L0 74V0h62l192 188L440 0z"/> <path fill="#C8102E" d="m184 324 11 34L42 512H0v-3l184-185zm124-12 54 8 150 147v45L308 312zM512 0 320 196l-4-44L466 0h46zM0 1l193 189-59-8L0 49V1z"/> <path fill="#FFF" d="M176 0v512h160V0H176zM0 176v160h512V176H0z"/> <path fill="#C8102E" d="M0 208v96h512v-96H0zM208 0v512h96V0h-96z"/> </svg> English</a>
+      </div></div>
+  </div>
+</div></header>
+<div class="navbar-expand-md"><div class="collapse navbar-collapse" id="navbar-menu"><div class="navbar"><div class="container-xl"><ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link" href="index.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg></span><span class="nav-link-title">概述</span></a></li>
+<li class="nav-item active"><a class="nav-link" href="bom.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg></span><span class="nav-link-title">物料清单</span></a></li>
+<li class="nav-item"><a class="nav-link" href="wiring.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z"/><path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z"/><path d="M3 21l2.5 -2.5"/><path d="M18.5 5.5l2.5 -2.5"/><path d="M10 11l-2 2"/><path d="M13 14l-2 2"/></svg></span><span class="nav-link-title">硬件连接</span></a></li>
+<li class="nav-item"><a class="nav-link" href="flash.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg></span><span class="nav-link-title">烧录固件</span></a></li>
+<li class="nav-item"><a class="nav-link" href="setup.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg></span><span class="nav-link-title">网页设置</span></a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html"><span class="nav-link-icon d-md-none d-lg-inline-block"><svg xmlns="http://www.w3.org/2000/svg" class="icon " width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 17l0 .01"/><path d="M12 13.5a1.5 1.5 0 0 1 1 -1.5a2.6 2.6 0 1 0 -3 -4"/></svg></span><span class="nav-link-title">常见问题</span></a></li>
+</ul></div></div></div></div>
+<div class="page-wrapper">
+<div class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center"><div class="col">
+  <div class="page-pretitle">NTDB4 × Omnixie X DIY 套件 · 使用说明</div>
+  <h2 class="page-title">物料清单</h2>
+</div></div></div></div>
+<div class="page-body"><div class="container-xl">
+<div class="doc">
+<div class="card"><div class="card-header"><h3 class="card-title">必需的物料</h3></div>
+<div class="table-responsive"><table class="table table-vcenter card-table">
+  <thead><tr><th>物料</th><th class="text-center">数量</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td class="fw-medium">NTDB4 辉光管驱动板套件</td><td class="text-center">1</td><td>包含驱动板、面板电源开关、面板电源插座、3 个面板按键、4 条管子排线（11 芯）和 1 条冒号排线（3 芯）。本固件暂时不用面板按键，所有设置都在网页上完成。</td></tr>
+    <tr><td class="fw-medium">NCH6300HV 高压模块</td><td class="text-center">1</td><td>输入 3.7~15V，输出 100~230V 可调。这里用 12V 输入，输出调到辉光管需要的电压（常用 170V）。SHDN 接高电平才打开高压，由开发板控制。</td></tr>
+    <tr><td class="fw-medium">ESP32-S3 N16R8 开发板</td><td class="text-center">1</td><td>ESP32-S3-DevKitC-1 及兼容板，<b>必须是 N16R8</b>（16MB Flash + 8MB PSRAM），固件是按这个配置编译的。板上带两个 USB-C 口的版本都可以。</td></tr>
+    <tr><td class="fw-medium">辉光管</td><td class="text-center">4</td><td>任意 10 个数字（0~9）阴极的辉光管，例如 IN-14、IN-12、IN-16、Z566M 等。阴极和阳极引脚以管子的资料为准。</td></tr>
+    <tr><td class="fw-medium">阳极限流电阻</td><td class="text-center">4</td><td>直插电阻，焊在驱动板的 R1~R4 位置（板上默认不焊，方便按管子选阻值）。阻值请参考所用辉光管的资料：阻值 ≈（高压 − 维持电压）÷ 工作电流，例如 170V、维持电压 140V、电流 1.5mA 时约 20kΩ。功率选 1/4W 以上。</td></tr>
+    <tr><td class="fw-medium">冒号限流电阻</td><td class="text-center">2</td><td>直插电阻，焊在驱动板的 R5、R6 位置（板上默认不焊），<b>不焊冒号不亮</b>。原理图参考值 100kΩ，也可以按所用氖泡的资料选择。</td></tr>
+    <tr><td class="fw-medium">冒号氖泡</td><td class="text-center">2</td><td>例如 INS-1 或 NE-2 小氖泡，上下两个点各一个。</td></tr>
+    <tr><td class="fw-medium">12V 电源适配器</td><td class="text-center">1</td><td>12V 直流、1A 以上，插头 5.5×2.1mm、内正外负。</td></tr>
+    <tr><td class="fw-medium">杜邦线（母对母）</td><td class="text-center">8</td><td>连接驱动板右端的 8 针排针和开发板，长度 10~20cm 即可，越短越稳定。</td></tr>
+    <tr><td class="fw-medium">导线</td><td class="text-center">5</td><td>连接驱动板和 NCH6300HV 的接线端子（12V、SHDN、GND、HV、GND），建议 AWG 20~22。</td></tr>
+    <tr><td class="fw-medium">USB-C 数据线</td><td class="text-center">1</td><td>烧录固件用，必须是能传数据的线。</td></tr>
+  </tbody>
+</table></div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">可选的物料</h3></div>
+<div class="table-responsive"><table class="table table-vcenter card-table">
+  <thead><tr><th>物料</th><th>作用</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td class="fw-medium">RTC 时钟模块</td><td>断电后时间不丢</td><td>支持 RX8900CE、DS3231SN、PCF8563、DS1307。不接 RTC 也能用：联网后自动校时，但断电重启要等联网后才有正确时间。</td></tr>
+    <tr><td class="fw-medium">亮度传感器（光敏）</td><td>自动亮度</td><td>不接时只能手动调亮度，固件开机会自动检测有没有接。</td></tr>
+    <tr><td class="fw-medium">红外接收头</td><td>红外遥控</td><td>3.3V 供电的一体化红外接收头（如 VS1838B）。</td></tr>
+    <tr><td class="fw-medium">语音模块 YX6100 + 喇叭</td><td>语音报时、闹钟音乐</td><td>5V 供电，串口连接开发板。</td></tr>
+    <tr><td class="fw-medium">RGB 灯带</td><td>背景灯</td><td>5V 的 WS2812 / SK6812 灯带，4~32 颗。</td></tr>
+    <tr><td class="fw-medium">状态灯（红、绿 LED）</td><td>显示联网等状态</td><td>各串一个 1kΩ 左右的电阻。</td></tr>
+    <tr><td class="fw-medium">74AHCT125 电平转换</td><td>提高稳定性</td><td>ESP32 输出 3.3V，NTDB4 上的 74HC595 用 5V 供电。大多数情况下能正常工作；如果出现显示乱码、偶尔闪乱，可以在 DATA、OE、STCP、SHCP 四根线上加一片 5V 供电的 74AHCT125。详见“常见问题”。</td></tr>
+  </tbody>
+</table></div></div>
+
+<div class="card"><div class="card-header"><h3 class="card-title">工具</h3></div><div class="card-body">
+  <ul class="mb-0">
+    <li>电烙铁、焊锡：焊阳极电阻、把排线焊到辉光管和氖泡引脚上。</li>
+    <li>万用表：调高压、检查有没有短路。</li>
+    <li>小一字螺丝刀：按下接线端子的按压口，插入导线。</li>
+    <li>Windows 电脑：用乐鑫官方的 Flash Download Tool 烧录固件。</li>
+  </ul>
+</div></div>
+</div>
+
+<div class="d-flex justify-content-between mt-4 doc-pager"><a class="btn" href="index.html">← 概述</a><a class="btn btn-primary" href="wiring.html">硬件连接 →</a></div>
+</div></div>
+<footer class="footer footer-transparent d-print-none"><div class="container-xl"><div class="row text-center align-items-center flex-row-reverse">
+  <div class="col-lg-auto ms-lg-auto"><ul class="list-inline list-inline-dots mb-0"><li class="list-inline-item"><a href="https://omnixie.cn" target="_blank" rel="noopener" class="link-secondary">Omnixie | The Light Never Fades.</a></li><li class="list-inline-item">固件 Omnixie_X_DIYkit</li></ul></div>
+  <div class="col-12 col-lg-auto mt-3 mt-lg-0"><ul class="list-inline list-inline-dots mb-0"><li class="list-inline-item">Copyright &copy; 2026 广州谨华电子科技有限公司</li><li class="list-inline-item">保留所有权利</li></ul></div>
+</div></div></footer>
+</div></div>
+<script src="../assets/tabler.min.js"></script>
+<script src="../assets/doc.js?v=202611231642"></script>
+</body>
+</html>
